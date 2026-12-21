@@ -1601,7 +1601,13 @@ section p{font-size:14px;line-height:1.95;color:#000;margin:0 0 15px}
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9409948867672595"
      crossorigin="anonymous"></script>
 <script src="https://forminit.com/sdk/v1/forminit.js"></script>
-</head>
+<style>
+.cart-checkout-form{display:grid;gap:7px;margin:14px 0 18px;text-align:left;font-family:'Poppins',sans-serif}
+.cart-checkout-form label{font-size:12px;color:#094610;margin-top:5px}
+.cart-checkout-form input,.cart-checkout-form select,.cart-checkout-form textarea{width:100%;box-sizing:border-box;border:1px solid #B85880;border-radius:10px;background:#fff;color:#222;padding:10px 12px;font:13px 'Poppins',sans-serif;outline:none}
+.cart-checkout-form input:focus,.cart-checkout-form select:focus,.cart-checkout-form textarea:focus{border-color:#9E1A50;box-shadow:0 0 0 2px rgba(158,26,80,.10)}
+.cart-checkout-form textarea{resize:vertical}
+</style></head>
 <body>
 <div class="announcement" style="display:none;color:#fff!important;background:#094610;"><p style="color:#fff!important;background:#094610;font-weight:400!important;font-size:11.5px!important;text-transform:none;font-family:'Poppins', sans-serif;letter-spacing:1.2px;margin: 0 !important;padding-top:5px;"><a href="tel:+27780408999">+27 78 040 8999</a></p><p style="color:#fff!important;background:#094610;font-weight:400!important;font-size:11.5px!important;text-transform:none;font-family:'Poppins', sans-serif;letter-spacing:1.2px;margin: 0 !important;padding-top:5px;"><a href="mailto:info@bloemprint.co.za">info@bloemprint.co.za</a></p><p style="color:#fff!important;background:#094610;font-weight:400!important;font-size:11.5px!important;text-transform:none;font-family:'Poppins', sans-serif;letter-spacing:1.2px;margin: 0 !important;padding-top:5px;"><a href="https://wa.me/message/SHWBSUOP5BPHE1">Chat on WhatsApp</a></p></div>
 <div class="contact-announcement-bar" aria-label="Contact information" style="flex-direction: column; row-gap: 4px;">
@@ -2388,28 +2394,27 @@ function closeNav() {
       const sizes=allTables[0].rows[0].slice(1);
       const quantities=[...new Set(allTables.flatMap(t=>t.rows.slice(1).map(r=>r[0])))];
       fields=[makeSelect('1. Choose print type','sides',sides,'bp-sides'),makeSelect('2. Choose size','size',sizes,'bp-size'),makeSelect('3. Choose quantity','quantity',quantities,'bp-qty'),designField];
-      calculate=v=>{const table=allTables.find(t=>t.section===v.sides)||allTables[0];const row=table.rows.slice(1).find(r=>r[0]===v.quantity);const col=table.rows[0].indexOf(v.size);return {price:priceFrom(row?.[col]||'')+(v.design==='yes'?designPrice:0),detail:`${v.sides} · ${v.size} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
+      calculate=v=>{const table=allTables.find(t=>t.section===v.sides)||allTables[0];const row=table.rows.slice(1).find(r=>r[0]===v.quantity);const col=table.rows[0].indexOf(v.size);return {price:priceFrom(row?.[col]||''),designFee:(v.design==='yes'?designPrice:0),detail:`${v.sides} · ${v.size} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
     } else if (idx === 4) { // Stickers
       const shapeTables=tables.filter(t=>t.rows[0] && t.rows[0][0]==='Quantities'); const shapes=shapeTables.map(t=>t.section);const sizes=shapeTables.map(t=>t.rows[0][0]);
       fields=[makeSelect('1. Choose sticker shape / size','shape',shapes,'bp-shape'),makeSelect('2. Choose material','material',shapeTables[0].rows[0].slice(1),'bp-material'),makeSelect('3. Choose quantity','quantity',shapeTables[0].rows.slice(1).map(r=>r[0]),'bp-stqty'),designField];
-      calculate=v=>{const t=shapeTables.find(x=>x.section===v.shape)||shapeTables[0];const row=t.rows.slice(1).find(r=>r[0]===v.quantity);const col=t.rows[0].indexOf(v.material);return {price:priceFrom(row?.[col]||'')+(v.design==='yes'?designPrice:0),detail:`${v.shape} · ${v.material} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
+      calculate=v=>{const t=shapeTables.find(x=>x.section===v.shape)||shapeTables[0];const row=t.rows.slice(1).find(r=>r[0]===v.quantity);const col=t.rows[0].indexOf(v.material);return {price:priceFrom(row?.[col]||''),designFee:(v.design==='yes'?designPrice:0),detail:`${v.shape} · ${v.material} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
     } else if (idx === 5) { // Business cards
       const t=tables[0];const sizes=t.rows[0].slice(1);const qty=t.rows.slice(1).map(r=>r[0]);
       fields=[makeSelect('1. Choose card format','format',['Standard business card (90 × 50 mm)'],'bp-bcformat'),makeSelect('2. Choose sides','sides',sizes,'bp-bcsides'),makeSelect('3. Choose quantity','quantity',qty,'bp-bcqty'),designField];
-      calculate=v=>{const row=t.rows.slice(1).find(r=>r[0]===v.quantity);const col=t.rows[0].indexOf(v.sides);return {price:priceFrom(row?.[col]||'')+(v.design==='yes'?designPrice:0),detail:`${v.format} · ${v.sides} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
+      calculate=v=>{const row=t.rows.slice(1).find(r=>r[0]===v.quantity);const col=t.rows[0].indexOf(v.sides);return {price:priceFrom(row?.[col]||''),designFee:(v.design==='yes'?designPrice:0),detail:`${v.format} · ${v.sides} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
     }
     fields=fields.filter(Boolean);
     content.dataset.optionsReady='yes';
     content.querySelectorAll('table, p, div[style*="height:20px"], div[style*="margin-top:15px;margin-bottom:30px"]').forEach(el=>{if(!el.querySelector('.closeTableBtn'))el.hidden=true;});
     const picker=document.createElement('div');picker.className='product-options';
-    picker.innerHTML=`<div style="text-align:center;color:#111;font:500 13px 'Poppins',sans-serif;margin:8px 0 18px;">Choose the product specifications for your order.</div>${fields.join('')}<label>Quantity</label><input class="product-option-quantity" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Order quantity"><div class="option-price">R0</div><div class="cart-action-row"><button type="button" class="cart-action-button add-selected-item"><i class="fa fa-shopping-bag"></i> Add to Cart</button><button type="button" class="cart-action-button secondary close-options">Close</button></div><p class="cart-feedback" aria-live="polite"></p>`;
+    picker.innerHTML=`<div style="text-align:center;color:#111;font:500 13px 'Poppins',sans-serif;margin:8px 0 18px;">Choose the product specifications for your order.</div>${fields.join('')}<label>Quantity</label><input class="product-option-quantity" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Order quantity"><div class="option-price">R0</div><div class="cart-action-row"><button type="button" class="cart-action-button add-selected-item"><i class="fa fa-shopping-bag"></i> Add to Cart</button></div><p class="cart-feedback" aria-live="polite"></p>`;
     if(image)image.insertAdjacentElement('afterend',picker);else content.insertBefore(picker,content.firstChild);
     const values=()=>{const v={};picker.querySelectorAll('select').forEach(el=>v[el.dataset.key]=el.value);const design=picker.querySelector('[data-key="design"]');if(design)v.design=design.checked?'yes':'no';return v;};
     const priceDisplay=picker.querySelector('.option-price');const quantity=picker.querySelector('.product-option-quantity');const feedback=picker.querySelector('.cart-feedback');
     const update=()=>{const result=calculate(values());priceDisplay.textContent=result.price?formatRand(result.price):'Price on request';};
     picker.querySelectorAll('select,input[type=checkbox]').forEach(el=>el.addEventListener('change',update));update();
-    picker.querySelector('.close-options').addEventListener('click',()=>closeProductModal(modal));
-    picker.querySelector('.add-selected-item').addEventListener('click',()=>{const result=calculate(values());const qty=Math.max(1,Math.floor(Number(quantity.value)||1));if(!result.price){feedback.textContent='Please contact us for a quote on this item.';return;}const detail=result.detail;const existing=cart.find(item=>item.name===title&&item.detail===detail&&item.price===result.price);if(existing)existing.quantity+=qty;else cart.push({name:title,detail,price:result.price,quantity:qty});saveCart();feedback.textContent='Added to your cart.';});
+    picker.querySelector('.add-selected-item').addEventListener('click',()=>{const result=calculate(values());const qty=Math.max(1,Math.floor(Number(quantity.value)||1));if(!result.price){feedback.textContent='Please contact us for a quote on this item.';return;}const detail=result.detail;const designFee=result.designFee||0;const existing=cart.find(item=>item.name===title&&item.detail===detail&&item.price===result.price&&(item.designFee||0)===designFee);if(existing)existing.quantity+=qty;else cart.push({name:title,detail,price:result.price,designFee,quantity:qty});saveCart();feedback.textContent='Added to your cart.';});
   }
   function openProductModal(modal) {
     installOptionPicker(modal);
@@ -2460,7 +2465,17 @@ function closeNav() {
       </div>
       <div class="cart-items"></div>
       <div class="cart-total"><span>Total</span><strong class="cart-total-value">R0</strong></div>
-      <p class="cart-note">Your order details will be prepared in an email addressed to BloemPrint. Please add your contact details before sending.</p>
+      <p class="cart-note">Please complete your details so BloemPrint can follow up on your order.</p>
+      <form class="cart-checkout-form" id="bloemprintCheckoutForm">
+        <label for="bp-customer-name">Full name *</label>
+        <input id="bp-customer-name" name="customerName" type="text" autocomplete="name" required>
+        <label for="bp-customer-email">Email address *</label>
+        <input id="bp-customer-email" name="customerEmail" type="email" autocomplete="email" required>
+        <label for="bp-customer-phone">Contact number *</label>
+        <input id="bp-customer-phone" name="customerPhone" type="tel" autocomplete="tel" required>
+        <label for="bp-order-address">Delivery address *</label>
+        <textarea id="bp-order-address" name="orderAddress" rows="3" autocomplete="street-address" placeholder="Enter your full delivery address" required></textarea>
+      </form>
       <div class="cart-action-row">
         <button type="button" class="cart-action-button checkout-cart"><i class="fa fa-envelope"></i> Email Order</button>
         <button type="button" class="cart-action-button secondary close-cart">Continue Shopping</button>
@@ -2470,12 +2485,12 @@ function closeNav() {
 
   function renderCart() {
     const itemsHost = overlay.querySelector('.cart-items');
-    const total = cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
+    const total = cart.reduce((sum,item) => sum + item.price * item.quantity + (item.designFee || 0), 0);
     itemsHost.innerHTML = cart.length ? cart.map((item,index) => `
       <div class="cart-line">
         <div>
           <div class="cart-line-name">${safeText(item.name)}</div>
-          <div class="cart-line-detail">${safeText(item.detail)}</div>
+          <div class="cart-line-detail">${safeText(item.detail)}${item.designFee ? ` · Design service (one-off: ${formatRand(item.designFee)})` : ''}</div>
           <div class="cart-line-controls">
             <button class="cart-qty-button" data-action="decrease" data-index="${index}" aria-label="Decrease quantity">−</button>
             <span>${item.quantity}</span>
@@ -2483,7 +2498,7 @@ function closeNav() {
             <button class="cart-remove" data-action="remove" data-index="${index}">Remove</button>
           </div>
         </div>
-        <div class="cart-line-price">${formatRand(item.price * item.quantity)}</div>
+        <div class="cart-line-price">${formatRand(item.price * item.quantity + (item.designFee || 0))}</div>
       </div>`).join('') : '<div class="cart-empty">Your cart is empty.<br>Choose a product option to get started.</div>';
     overlay.querySelector('.cart-total-value').textContent = formatRand(total);
     overlay.querySelector('.checkout-cart').disabled = cart.length === 0;
@@ -2515,9 +2530,12 @@ function closeNav() {
   });
   overlay.querySelector('.checkout-cart').addEventListener('click', () => {
     if (!cart.length) return;
-    const lines = cart.map(item => `${item.quantity} × ${item.name} — ${item.detail} (${formatRand(item.price)} each) = ${formatRand(item.price * item.quantity)}`);
-    const total = cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
-    const body = `Good day BloemPrint,\n\nI would like to place the following order:\n\n${lines.join('\n')}\n\nEstimated total: ${formatRand(total)}\n\nMy name: \nContact number: \nDelivery / collection details: \n\nPlease confirm availability and the next steps.`;
+    const form = overlay.querySelector('#bloemprintCheckoutForm');
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const lines = cart.map(item => `${item.quantity} × ${item.name} — ${item.detail} (${formatRand(item.price)} each) = ${formatRand(item.price * item.quantity)}${item.designFee ? `\n  Design service (one-off): ${formatRand(item.designFee)}` : ''}`);
+    const total = cart.reduce((sum,item) => sum + item.price * item.quantity + (item.designFee || 0), 0);
+    const body = `Good day BloemPrint,\n\nI would like to place the following order:\n\n${lines.join('\n')}\n\nEstimated total: ${formatRand(total)}\n\nCUSTOMER DETAILS\nFull name: ${data.get('customerName')}\nEmail: ${data.get('customerEmail')}\nContact number: ${data.get('customerPhone')}\nDelivery address: ${data.get('orderAddress')}\n\nPlease confirm availability and the next steps.`;
     const subject = 'BloemPrint Order Request';
     window.location.href = `mailto:info@bloemprint.co.za?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
