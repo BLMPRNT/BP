@@ -1617,6 +1617,11 @@ section p{font-size:14px;line-height:1.95;color:#000;margin:0 0 15px}
 .cart-checkout-form input::placeholder,.cart-checkout-form textarea::placeholder{color:#B85880!important;opacity:1!important}
 .cart-checkout-form input:focus,.cart-checkout-form textarea:focus{border:1.5px solid #AB3968!important;box-shadow:none!important;outline:0!important}
 .cart-checkout-form textarea{min-height:105px!important;border-radius:25px!important;resize:vertical!important;line-height:1.6!important}
+/* Slightly narrow delivery form fields and keep product actions paired. */
+.cart-checkout-form .checkout-field input,.cart-checkout-form .checkout-field textarea{width:97%!important;max-width:97%!important}
+.product-modal-actions{display:flex!important;align-items:stretch!important;justify-content:center!important;gap:8px!important;flex-wrap:nowrap!important;width:100%!important}
+.product-modal-actions .cart-action-button{margin:0!important;flex:1 1 0!important;min-width:0!important;max-width:220px!important;padding:10px 14px!important;white-space:nowrap!important}
+@media(max-width:380px){.product-modal-actions{gap:6px!important}.product-modal-actions .cart-action-button{font-size:12px!important;padding:9px 8px!important}}
 .cart-checkout-form .checkout-field small{color:#777!important;font:400 10px/1.5 'Poppins',sans-serif!important;margin:0 4px!important}
 </style></head>
 <body>
@@ -2415,16 +2420,40 @@ function closeNav() {
       fields=[makeSelect('1. Choose card format','format',['Standard business card (90 × 50 mm)'],'bp-bcformat'),makeSelect('2. Choose sides','sides',sizes,'bp-bcsides'),makeSelect('3. Choose quantity','quantity',qty,'bp-bcqty'),designField];
       calculate=v=>{const row=t.rows.slice(1).find(r=>r[0]===v.quantity);const col=t.rows[0].indexOf(v.sides);return {price:priceFrom(row?.[col]||''),designFee:(v.design==='yes'?designPrice:0),detail:`${v.format} · ${v.sides} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
     }
+    // Make the optional design service available consistently across every product.
+    if (designField && !fields.includes(designField)) fields.push(designField);
+    const baseCalculate = calculate;
+    calculate = v => {
+      const result = baseCalculate(v);
+      const designFee = (v.design === 'yes') ? designPrice : 0;
+      return {
+        ...result,
+        designFee,
+        detail: result.detail + (designFee && !result.detail.includes('Design service') ? ' · Design service' : '')
+      };
+    };
     fields=fields.filter(Boolean);
     content.dataset.optionsReady='yes';
-    content.querySelectorAll('table, p, div[style*="height:20px"], div[style*="margin-top:15px;margin-bottom:30px"]').forEach(el=>{if(!el.querySelector('.closeTableBtn'))el.hidden=true;});
+    content.querySelectorAll('table, p, div[style*="height:20px"], div[style*="margin-top:15px;margin-bottom:30px"]').forEach(el=>{el.hidden=true;});
     const picker=document.createElement('div');picker.className='product-options';
-    picker.innerHTML=`<div style="text-align:center;color:#111;font:500 13px 'Poppins',sans-serif;margin:8px 0 18px;">Choose the product specifications for your order.</div>${fields.join('')}<label>Quantity</label><input class="product-option-quantity" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Order quantity"><div class="option-price">R0</div><div class="cart-action-row"><button type="button" class="cart-action-button add-selected-item"><i class="fa fa-shopping-bag"></i> Add to Cart</button></div><p class="cart-feedback" aria-live="polite"></p>`;
+    picker.innerHTML=`<div style="text-align:center;color:#111;font:500 13px 'Poppins',sans-serif;margin:8px 0 18px;">Choose the product specifications for your order.</div>${fields.join('')}<label>Quantity</label><input class="product-option-quantity" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Order quantity"><div class="option-price">R0</div><div class="cart-action-row product-modal-actions"><button type="button" class="cart-action-button add-selected-item"><i class="fa fa-shopping-bag"></i> Add to Order</button><button type="button" class="cart-action-button secondary product-modal-close">Close</button></div><p class="cart-feedback" aria-live="polite"></p>`;
     if(image)image.insertAdjacentElement('afterend',picker);else content.insertBefore(picker,content.firstChild);
-    const values=()=>{const v={};picker.querySelectorAll('select').forEach(el=>v[el.dataset.key]=el.value);const design=picker.querySelector('[data-key="design"]');if(design)v.design=design.checked?'yes':'no';return v;};
+    picker.querySelector('.product-modal-close').addEventListener('click',()=>closeProductModal(modal));
+    const values=()=>{const v={};picker.querySelectorAll('select').forEach(el=>v[el.dataset.key]=el.value);const design=picker.querySelector('input[type="checkbox"][data-key="design"]');if(design)v.design=design.checked?'yes':'no';return v;};
     const priceDisplay=picker.querySelector('.option-price');const quantity=picker.querySelector('.product-option-quantity');const feedback=picker.querySelector('.cart-feedback');
-    const update=()=>{const result=calculate(values());priceDisplay.textContent=result.price?formatRand(result.price):'Price on request';};
-    picker.querySelectorAll('select,input[type=checkbox]').forEach(el=>el.addEventListener('change',update));update();
+    const update=()=>{
+      const result=calculate(values());
+      const qty=Math.max(1,Math.floor(Number(quantity.value)||1));
+      if(!result.price){priceDisplay.textContent='Price on request';return;}
+      const productsTotal=result.price*qty;
+      const designFee=result.designFee||0;
+      const grandTotal=productsTotal+designFee;
+      priceDisplay.innerHTML=`<span style="display:block;font-size:12px;font-weight:400;line-height:1.8;">Product (${qty} ${qty===1?'item':'items'}): ${formatRand(productsTotal)}${designFee?`<br>Design service (one-off): ${formatRand(designFee)}`:''}</span><strong style="display:block;margin-top:3px;">Total: ${formatRand(grandTotal)}</strong>`;
+    };
+    picker.querySelectorAll('select,input[type=checkbox]').forEach(el=>el.addEventListener('change',update));
+    quantity.addEventListener('input',update);
+    quantity.addEventListener('change',update);
+    update();
     picker.querySelector('.add-selected-item').addEventListener('click',()=>{const result=calculate(values());const qty=Math.max(1,Math.floor(Number(quantity.value)||1));if(!result.price){feedback.textContent='Please contact us for a quote on this item.';return;}const detail=result.detail;const designFee=result.designFee||0;const existing=cart.find(item=>item.name===title&&item.detail===detail&&item.price===result.price&&(item.designFee||0)===designFee);if(existing)existing.quantity+=qty;else cart.push({name:title,detail,price:result.price,designFee,quantity:qty});saveCart();feedback.textContent='Added to your cart.';});
   }
   function openProductModal(modal) {
