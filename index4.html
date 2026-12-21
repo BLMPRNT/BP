@@ -1537,7 +1537,7 @@ section p{font-size:14px;line-height:1.95;color:#000;margin:0 0 15px}
   background: #F8F1F4; color: #9E1A50; text-align: center;
   font: 600 18px 'Poppins', sans-serif;
 }
-.cart-action-row { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:18px 0 8px; }
+.cart-action-row { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:12px 0 8px; }
 .cart-action-button {
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   min-height:44px; padding:10px 22px; border:1.5px solid #9E1A50;
@@ -1545,6 +1545,8 @@ section p{font-size:14px;line-height:1.95;color:#000;margin:0 0 15px}
   font:500 13px 'Poppins',sans-serif; cursor:pointer;
 }
 .cart-action-button.secondary { background:#fff; color:#9E1A50 !important; border-color:#B85880; }
+.product-options .option-check { display:flex; align-items:center; gap:9px; margin:2px 0 14px; font:400 12px 'Poppins',sans-serif; color:#333; }
+.product-options .option-check input { width:17px; min-height:17px; margin:0; accent-color:#9E1A50; }
 .cart-feedback { min-height:20px; margin:8px 0 0; color:#094610; text-align:center; font:500 12px 'Poppins',sans-serif; }
 .cart-overlay {
   display:none; position:fixed; inset:0; z-index:10002; align-items:center;
@@ -2338,106 +2340,77 @@ function closeNav() {
     const title = modal.querySelector('.tableContent p2');
     return title ? title.textContent.replace('✓','').trim() : 'Printed Product';
   }
-  function buildOptions(modal) {
-    const content = modal.querySelector('.tableContent');
-    const title = getModalTitle(modal);
-    const options = [];
-    content.querySelectorAll('table').forEach(table => {
+  function readTables(modal) {
+    return Array.from(modal.querySelectorAll('.tableContent table')).map(table => {
+      const rows = Array.from(table.querySelectorAll('tr')).map(row => Array.from(row.querySelectorAll('th,td')).map(cell => cell.textContent.trim()));
       let section = '';
-      let previous = table.previousElementSibling;
-      while (previous && !section) {
-        if (previous.matches('p')) section = previous.textContent.replace(/^\*\s*/, '').trim();
-        previous = previous.previousElementSibling;
+      let prev = table.previousElementSibling;
+      while (prev && !section) {
+        if (prev.matches('p')) section = prev.textContent.replace(/^\*\s*/, '').trim();
+        prev = prev.previousElementSibling;
       }
-      const rows = Array.from(table.querySelectorAll('tr'));
-      if (rows.length < 2) return;
-      const headers = Array.from(rows[0].querySelectorAll('th,td')).map(cell => cell.textContent.trim());
-      rows.slice(1).forEach(row => {
-        const cells = Array.from(row.querySelectorAll('td')).map(cell => cell.textContent.trim());
-        if (cells.length < 2) return;
-        const itemName = cells[0];
-        cells.slice(1).forEach((priceText, index) => {
-          const price = moneyToNumber(priceText);
-          if (!price) return;
-          const variation = headers[index + 1] || 'Standard';
-          const product = [section, itemName].filter(Boolean).join(' — ');
-          options.push({ name: title, product, variation, detail: [product, variation].filter(Boolean).join(' · '), price });
-        });
-      });
+      return { rows, section };
     });
-    return options;
   }
-
+  function priceFrom(text) { return moneyToNumber(text); }
+  function makeSelect(label, key, values, id) {
+    return `<label for="${id}">${safeText(label)}</label><select data-key="${key}" id="${id}">${values.map(v => `<option value="${safeText(v)}">${safeText(v)}</option>`).join('')}</select>`;
+  }
   function installOptionPicker(modal) {
     const content = modal.querySelector('.tableContent');
     if (content.dataset.optionsReady === 'yes') return;
     const title = getModalTitle(modal);
     const image = content.querySelector('img');
-    const imageMarkup = image ? image.outerHTML : '';
-    const options = buildOptions(modal);
-    content.dataset.optionsReady = 'yes';
-    content.querySelectorAll('table, p, div[style*="height:20px"], div[style*="margin-top:15px;margin-bottom:30px"]').forEach(el => {
-      if (!el.querySelector('.closeTableBtn')) el.hidden = true;
-    });
+    const tables = readTables(modal);
+    const idx = Array.from(document.querySelectorAll('.tableModal')).indexOf(modal);
+    const byHeader = (table, header) => table.rows[0] && table.rows[0].findIndex(h => h.toLowerCase() === header.toLowerCase());
+    const rowOptions = (table, rowIndex, priceColIndex) => ({ label: table.rows[rowIndex][0], price: priceFrom(table.rows[rowIndex][priceColIndex]) });
+    let fields = [], calculate = () => ({ price: 0, detail: '' });
+    const designTable = tables.find(t => t.rows[0] && t.rows[0][0] === 'Optional Service');
+    const designPrice = designTable ? priceFrom(designTable.rows[1]?.[1] || '') : 0;
+    const designField = designPrice ? `<label class="option-check"><input type="checkbox" data-key="design"> Add design service (${formatRand(designPrice)})</label>` : '';
 
-    const picker = document.createElement('div');
-    picker.className = 'product-options';
-    const pickerId = Array.from(document.querySelectorAll('.tableModal')).indexOf(modal);
-    const products = [...new Set(options.map(option => option.product))];
-    picker.innerHTML = `
-      <div style="text-align:center;color:#111;font:500 13px 'Poppins',sans-serif;margin:8px 0 18px;">
-        Choose the product and its specifications for your order.
-      </div>
-      <label for="productChoice-${pickerId}">1. Choose product</label>
-      <select class="product-choice-select" id="productChoice-${pickerId}">
-        ${products.map((product,index) => `<option value="${index}">${safeText(product)}</option>`).join('')}
-      </select>
-      <label for="variationChoice-${pickerId}">2. Choose size / print option</label>
-      <select class="product-variation-select" id="variationChoice-${pickerId}"></select>
-      <label>3. Quantity</label>
-      <input class="product-option-quantity" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Quantity">
-      <div class="option-price">${options.length ? formatRand(options[0].price) : 'Price on request'}</div>
-      <div class="cart-action-row">
-        <button type="button" class="cart-action-button add-selected-item"><i class="fa fa-shopping-bag"></i> Add to Cart</button>
-      </div>
-      <p class="cart-feedback" aria-live="polite"></p>
-    `;
-    if (image) image.insertAdjacentElement('afterend', picker);
-    else content.insertBefore(picker, content.firstChild);
-
-    const productSelect = picker.querySelector('.product-choice-select');
-    const variationSelect = picker.querySelector('.product-variation-select');
-    const quantity = picker.querySelector('.product-option-quantity');
-    const priceDisplay = picker.querySelector('.option-price');
-    const feedback = picker.querySelector('.cart-feedback');
-    let visibleOptions = [];
-    const refreshVariations = () => {
-      const selectedProduct = products[Number(productSelect.value)];
-      visibleOptions = options.filter(option => option.product === selectedProduct);
-      variationSelect.innerHTML = visibleOptions.map((option,index) =>
-        `<option value="${index}">${safeText(option.variation)} — ${formatRand(option.price)}</option>`
-      ).join('');
-      const selected = visibleOptions[Number(variationSelect.value)];
-      priceDisplay.textContent = selected ? formatRand(selected.price) : 'Price on request';
-    };
-    productSelect.addEventListener('change', refreshVariations);
-    variationSelect.addEventListener('change', () => {
-      const selected = visibleOptions[Number(variationSelect.value)];
-      priceDisplay.textContent = selected ? formatRand(selected.price) : 'Price on request';
-    });
-    refreshVariations();
-    picker.querySelector('.add-selected-item').addEventListener('click', () => {
-      const option = visibleOptions[Number(variationSelect.value)];
-      const qty = Math.max(1, Math.floor(Number(quantity.value) || 1));
-      if (!option) { feedback.textContent = 'Please contact us for a quote on this item.'; return; }
-      const existing = cart.find(item => item.name === option.name && item.detail === option.detail && item.price === option.price);
-      if (existing) existing.quantity += qty;
-      else cart.push({ name: option.name, detail: option.detail, price: option.price, quantity: qty });
-      saveCart();
-      feedback.textContent = 'Added to your cart.';
-    });
+    if (idx === 0) { // T-shirts: garment + garment size + print dimensions + print colour
+      const print = tables[0], garments = tables[1];
+      const printRows = print.rows.slice(1).map(r => ({ size:r[0], solid:priceFrom(r[1]), full:priceFrom(r[2]) }));
+      const garmentRows = garments.rows.slice(1).map(r => ({ name:r[0].replace(/ \([^)]*\)/,''), sizes:(r[0].match(/\(([^)]*)\)/)||[])[1]?.split(',').map(x=>x.trim()) || ['Standard'], price:priceFrom(r[1]) }));
+      fields = [makeSelect('1. Choose garment','garment',garmentRows.map(x=>x.name),'bp-garment'), makeSelect('2. Choose garment size','garmentSize',garmentRows[0].sizes,'bp-gsize'), makeSelect('3. Choose print size','printSize',printRows.map(x=>x.size),'bp-psize'), makeSelect('4. Choose print colour','printColour',['Solid Colour Print','Full Colour Print'],'bp-pcolour')];
+      calculate = v => { const g=garmentRows.find(x=>x.name===v.garment)||garmentRows[0], p=printRows.find(x=>x.size===v.printSize)||printRows[0]; const printPrice=v.printColour==='Full Colour Print'?p.full:p.solid; return {price:g.price+printPrice,detail:`${g.name} · Size ${v.garmentSize} · ${p.size} · ${v.printColour}`}; };
+    } else if (idx === 1) { // Caps
+      const print=tables[0], caps=tables[1]; const printRow=print.rows[1];
+      const capRows=caps.rows.slice(1).map(r=>({name:r[0].replace(/ \([^)]*\)/,''),price:priceFrom(r[1])}));
+      fields=[makeSelect('1. Choose cap type','capType',capRows.map(x=>x.name),'bp-cap'),makeSelect('2. Choose cap size','capSize',['One-Size-Fits-All'],'bp-capsize'),makeSelect('3. Choose print size','printSize',[printRow[0]],'bp-capprint'),makeSelect('4. Choose print colour','printColour',['Solid Colour Print','Full Colour Print'],'bp-capcolour')];
+      calculate=v=>{const c=capRows.find(x=>x.name===v.capType)||capRows[0];const p=v.printColour==='Full Colour Print'?priceFrom(printRow[2]):priceFrom(printRow[1]);return {price:c.price+p,detail:`${c.name} · One-Size-Fits-All · ${v.printSize} · ${v.printColour}`};};
+    } else if (idx === 2 || idx === 3 || idx === 6) { // Flyers, posters, calendars
+      const t1=tables[0], t2=tables[1] && tables[1].rows[0][0]==='Optional Service' ? null : tables[1];
+      const sides=[t1.section,...(t2?[t2.section]:[])].filter(Boolean);
+      const allTables=t2?[t1,t2]:[t1];
+      const sizes=allTables[0].rows[0].slice(1);
+      const quantities=[...new Set(allTables.flatMap(t=>t.rows.slice(1).map(r=>r[0])))];
+      fields=[makeSelect('1. Choose print type','sides',sides,'bp-sides'),makeSelect('2. Choose size','size',sizes,'bp-size'),makeSelect('3. Choose quantity','quantity',quantities,'bp-qty'),designField];
+      calculate=v=>{const table=allTables.find(t=>t.section===v.sides)||allTables[0];const row=table.rows.slice(1).find(r=>r[0]===v.quantity);const col=table.rows[0].indexOf(v.size);return {price:priceFrom(row?.[col]||'')+(v.design==='yes'?designPrice:0),detail:`${v.sides} · ${v.size} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
+    } else if (idx === 4) { // Stickers
+      const shapeTables=tables.filter(t=>t.rows[0] && t.rows[0][0]==='Quantities'); const shapes=shapeTables.map(t=>t.section);const sizes=shapeTables.map(t=>t.rows[0][0]);
+      fields=[makeSelect('1. Choose sticker shape / size','shape',shapes,'bp-shape'),makeSelect('2. Choose material','material',shapeTables[0].rows[0].slice(1),'bp-material'),makeSelect('3. Choose quantity','quantity',shapeTables[0].rows.slice(1).map(r=>r[0]),'bp-stqty'),designField];
+      calculate=v=>{const t=shapeTables.find(x=>x.section===v.shape)||shapeTables[0];const row=t.rows.slice(1).find(r=>r[0]===v.quantity);const col=t.rows[0].indexOf(v.material);return {price:priceFrom(row?.[col]||'')+(v.design==='yes'?designPrice:0),detail:`${v.shape} · ${v.material} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
+    } else if (idx === 5) { // Business cards
+      const t=tables[0];const sizes=t.rows[0].slice(1);const qty=t.rows.slice(1).map(r=>r[0]);
+      fields=[makeSelect('1. Choose card format','format',['Standard business card (90 × 50 mm)'],'bp-bcformat'),makeSelect('2. Choose sides','sides',sizes,'bp-bcsides'),makeSelect('3. Choose quantity','quantity',qty,'bp-bcqty'),designField];
+      calculate=v=>{const row=t.rows.slice(1).find(r=>r[0]===v.quantity);const col=t.rows[0].indexOf(v.sides);return {price:priceFrom(row?.[col]||'')+(v.design==='yes'?designPrice:0),detail:`${v.format} · ${v.sides} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
+    }
+    fields=fields.filter(Boolean);
+    content.dataset.optionsReady='yes';
+    content.querySelectorAll('table, p, div[style*="height:20px"], div[style*="margin-top:15px;margin-bottom:30px"]').forEach(el=>{if(!el.querySelector('.closeTableBtn'))el.hidden=true;});
+    const picker=document.createElement('div');picker.className='product-options';
+    picker.innerHTML=`<div style="text-align:center;color:#111;font:500 13px 'Poppins',sans-serif;margin:8px 0 18px;">Choose the product specifications for your order.</div>${fields.join('')}<label>Quantity</label><input class="product-option-quantity" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Order quantity"><div class="option-price">R0</div><div class="cart-action-row"><button type="button" class="cart-action-button add-selected-item"><i class="fa fa-shopping-bag"></i> Add to Cart</button><button type="button" class="cart-action-button secondary close-options">Close</button></div><p class="cart-feedback" aria-live="polite"></p>`;
+    if(image)image.insertAdjacentElement('afterend',picker);else content.insertBefore(picker,content.firstChild);
+    const values=()=>{const v={};picker.querySelectorAll('select').forEach(el=>v[el.dataset.key]=el.value);const design=picker.querySelector('[data-key="design"]');if(design)v.design=design.checked?'yes':'no';return v;};
+    const priceDisplay=picker.querySelector('.option-price');const quantity=picker.querySelector('.product-option-quantity');const feedback=picker.querySelector('.cart-feedback');
+    const update=()=>{const result=calculate(values());priceDisplay.textContent=result.price?formatRand(result.price):'Price on request';};
+    picker.querySelectorAll('select,input[type=checkbox]').forEach(el=>el.addEventListener('change',update));update();
+    picker.querySelector('.close-options').addEventListener('click',()=>closeProductModal(modal));
+    picker.querySelector('.add-selected-item').addEventListener('click',()=>{const result=calculate(values());const qty=Math.max(1,Math.floor(Number(quantity.value)||1));if(!result.price){feedback.textContent='Please contact us for a quote on this item.';return;}const detail=result.detail;const existing=cart.find(item=>item.name===title&&item.detail===detail&&item.price===result.price);if(existing)existing.quantity+=qty;else cart.push({name:title,detail,price:result.price,quantity:qty});saveCart();feedback.textContent='Added to your cart.';});
   }
-
   function openProductModal(modal) {
     installOptionPicker(modal);
     modal.style.display = 'flex';
