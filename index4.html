@@ -1602,23 +1602,22 @@ section p{font-size:14px;line-height:1.95;color:#000;margin:0 0 15px}
      crossorigin="anonymous"></script>
 <script src="https://forminit.com/sdk/v1/forminit.js"></script>
 <style>
-/* Clean, compact checkout styling that follows BloemPrint's existing palette. */
-.cart-checkout-form{display:block;margin:20px 0 18px;padding:20px;background:#FBF8FA;border:1px solid #F0E0E8;border-radius:20px;text-align:left;font-family:'Poppins',sans-serif}
-.checkout-form-heading{margin:0 0 17px}
-.checkout-form-kicker{display:block;margin-bottom:5px;color:#9E1A50;font-size:9px;font-weight:600;letter-spacing:1.5px}
-.checkout-form-heading h3{margin:0!important;padding:0!important;color:#094610;font:600 18px/1.35 'Poppins',sans-serif}
-.checkout-form-heading p{margin:5px 0 0!important;color:#777;font:400 11px/1.6 'Poppins',sans-serif;letter-spacing:0}
-.checkout-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
-.checkout-field{display:flex;min-width:0;flex-direction:column;gap:6px}
-.checkout-field-full{grid-column:1/-1}
-.cart-checkout-form .checkout-field label{margin:0;color:#333;font:500 11px/1.4 'Poppins',sans-serif}
-.cart-checkout-form .checkout-field label span{color:#9E1A50}
-.cart-checkout-form input,.cart-checkout-form textarea{display:block;width:100%;min-height:44px;box-sizing:border-box;border:1px solid #E6D5DD;border-radius:11px;background:#fff;color:#222;padding:11px 13px;font:400 12px 'Poppins',sans-serif;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
-.cart-checkout-form input::placeholder,.cart-checkout-form textarea::placeholder{color:#A49A9F;opacity:1}
-.cart-checkout-form input:focus,.cart-checkout-form textarea:focus{border-color:#B85880;box-shadow:0 0 0 3px rgba(184,88,128,.11)}
-.cart-checkout-form textarea{min-height:82px;resize:vertical;line-height:1.6}
-.cart-checkout-form .checkout-field small{color:#888;font:400 10px/1.5 'Poppins',sans-serif}
-@media(max-width:520px){.cart-checkout-form{padding:16px 14px;margin:16px 0}.checkout-fields-grid{grid-template-columns:1fr;gap:12px}.checkout-field-full{grid-column:auto}.checkout-form-heading{margin-bottom:14px}}
+/* Checkout form styled to match the existing Get in Touch form. */
+.cart-checkout-form{display:flex!important;flex-direction:column!important;gap:1rem!important;width:100%!important;max-width:100%!important;box-sizing:border-box;margin:20px 0 18px!important;padding:0.5rem 0!important;background:transparent!important;border:0!important;border-radius:0!important;text-align:left!important;font-family:'Poppins',sans-serif!important}
+.checkout-form-heading{margin:0 0 4px!important;text-align:center!important}
+.checkout-form-kicker{display:none!important}
+.checkout-form-heading h3{margin:0!important;padding:0!important;color:#111!important;font:600 18px/1.4 'Poppins',sans-serif!important}
+.checkout-form-heading p{margin:5px 0 0!important;color:#111!important;font:400 12px/1.7 'Poppins',sans-serif!important;letter-spacing:0!important}
+.checkout-fields-grid{display:flex!important;flex-direction:column!important;gap:1rem!important;width:100%!important}
+.checkout-field{display:flex!important;min-width:0!important;flex-direction:column!important;gap:6px!important;width:100%!important}
+.checkout-field-full{grid-column:auto!important}
+.cart-checkout-form .checkout-field label{margin:0 0 2px!important;color:#333!important;font:500 12px/1.4 'Poppins',sans-serif!important}
+.cart-checkout-form .checkout-field label span{color:#9E1A50!important}
+.cart-checkout-form input,.cart-checkout-form textarea{display:block!important;width:100%!important;min-height:44px!important;box-sizing:border-box!important;border-radius:50px!important;border:1.5px solid #F0E0E8!important;background:#fff!important;color:#222!important;padding:10px 15px!important;font:400 14px 'Poppins',sans-serif!important;letter-spacing:0!important;text-align:left!important;text-transform:none!important;outline:0!important;transition:border-color .2s ease!important}
+.cart-checkout-form input::placeholder,.cart-checkout-form textarea::placeholder{color:#B85880!important;opacity:1!important}
+.cart-checkout-form input:focus,.cart-checkout-form textarea:focus{border:1.5px solid #AB3968!important;box-shadow:none!important;outline:0!important}
+.cart-checkout-form textarea{min-height:105px!important;border-radius:25px!important;resize:vertical!important;line-height:1.6!important}
+.cart-checkout-form .checkout-field small{color:#777!important;font:400 10px/1.5 'Poppins',sans-serif!important;margin:0 4px!important}
 </style></head>
 <body>
 <div class="announcement" style="display:none;color:#fff!important;background:#094610;"><p style="color:#fff!important;background:#094610;font-weight:400!important;font-size:11.5px!important;text-transform:none;font-family:'Poppins', sans-serif;letter-spacing:1.2px;margin: 0 !important;padding-top:5px;"><a href="tel:+27780408999">+27 78 040 8999</a></p><p style="color:#fff!important;background:#094610;font-weight:400!important;font-size:11.5px!important;text-transform:none;font-family:'Poppins', sans-serif;letter-spacing:1.2px;margin: 0 !important;padding-top:5px;"><a href="mailto:info@bloemprint.co.za">info@bloemprint.co.za</a></p><p style="color:#fff!important;background:#094610;font-weight:400!important;font-size:11.5px!important;text-transform:none;font-family:'Poppins', sans-serif;letter-spacing:1.2px;margin: 0 !important;padding-top:5px;"><a href="https://wa.me/message/SHWBSUOP5BPHE1">Chat on WhatsApp</a></p></div>
@@ -2479,8 +2478,7 @@ function closeNav() {
       <div class="cart-total"><span>Total</span><strong class="cart-total-value">R0</strong></div>
       <form class="cart-checkout-form" id="bloemprintCheckoutForm">
         <div class="checkout-form-heading">
-          <span class="checkout-form-kicker">ALMOST THERE</span>
-          <h3>Delivery Details</h3>
+          <h3>DELIVERY DETAILS</h3>
           <p>Please enter your details so we can get your order to you.</p>
         </div>
         <div class="checkout-fields-grid">
