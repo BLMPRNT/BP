@@ -2557,9 +2557,9 @@ function closeNav() {
           <div class="cart-line-detail">${safeText(item.detail)}${item.designFee ? ` · Design service (one-off: ${formatRand(item.designFee)})` : ''}</div>
           <div class="cart-artwork-upload">
             <label for="bp-artwork-${index}">Artwork for this product (optional)</label>
-            <input id="bp-artwork-${index}" class="bp-artwork-input" data-index="${index}" type="file" accept=".pdf,.png,.jpg,.jpeg,.svg,.ai,.eps,.psd" aria-label="Upload artwork for ${safeText(item.name)}">
-            <small>PDF, PNG, JPG, SVG, AI, EPS or PSD · Maximum 15 MB per file.</small>
-            ${item.artworkFile ? `<span class="cart-artwork-name">Selected: ${safeText(item.artworkFile.name)}</span>` : ''}
+            <input id="bp-artwork-${index}" class="bp-artwork-input" data-index="${index}" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.svg,.ai,.eps,.psd" aria-label="Upload multiple artwork files for ${safeText(item.name)}">
+            <small>PDF, PNG, JPG, SVG, AI, EPS or PSD · Maximum 15 MB per file, 45 MB total per order.</small>
+            ${(item.artworkFiles || []).length ? `<span class="cart-artwork-name">Selected (${item.artworkFiles.length}): ${item.artworkFiles.map(file => safeText(file.name)).join(', ')}</span>` : ''}
           </div>
           <div class="cart-line-controls">
             <button class="cart-qty-button" data-action="decrease" data-index="${index}" aria-label="Decrease quantity">−</button>
@@ -2593,18 +2593,26 @@ function closeNav() {
     const input = event.target.closest('.bp-artwork-input');
     if (!input) return;
     const index = Number(input.dataset.index);
-    const file = input.files && input.files[0];
+    const files = Array.from(input.files || []);
     if (!cart[index]) return;
-    if (file && file.size > 15 * 1024 * 1024) {
+    const tooLarge = files.find(file => file.size > 15 * 1024 * 1024);
+    const totalExisting = cart.reduce((sum, item, i) => sum + (i === index ? 0 : (item.artworkFiles || []).reduce((n, file) => n + file.size, 0)), 0);
+    const selectedTotal = files.reduce((sum, file) => sum + file.size, 0);
+    if (tooLarge) {
       input.value = '';
-      cart[index].artworkFile = null;
-      checkoutStatus.textContent = 'That file is larger than 15 MB. Please choose a smaller file.';
+      checkoutStatus.textContent = 'Each artwork file must be 15 MB or smaller. Please choose smaller files.';
       checkoutStatus.style.color = '#9E1A50';
       return;
     }
-    cart[index].artworkFile = file || null;
+    if (totalExisting + selectedTotal > 45 * 1024 * 1024) {
+      input.value = '';
+      checkoutStatus.textContent = 'Artwork files must be 45 MB or smaller combined per order.';
+      checkoutStatus.style.color = '#9E1A50';
+      return;
+    }
+    cart[index].artworkFiles = files;
     renderCart();
-    checkoutStatus.textContent = file ? 'Artwork attached to ' + cart[index].name + '.' : '';
+    checkoutStatus.textContent = files.length ? files.length + ' artwork file(s) attached to ' + cart[index].name + '.' : '';
     checkoutStatus.style.color = '#094610';
   });
   overlay.querySelector('.cart-items').addEventListener('click', event => {
@@ -2661,7 +2669,7 @@ function closeNav() {
       const upload = new FormData();
       upload.append('order', JSON.stringify(order));
       cart.forEach((item, index) => {
-        if (item.artworkFile) upload.append('artwork_' + index, item.artworkFile, item.artworkFile.name);
+        (item.artworkFiles || []).forEach(file => upload.append('artwork_' + index, file, file.name));
       });
       const response = await fetch(ORDER_API_URL, {
         method: 'POST',
