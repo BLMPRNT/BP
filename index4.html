@@ -1517,28 +1517,6 @@ section p{font-size:14px;line-height:1.95;color:#000;margin:0 0 15px}
 }
 .site-header-row { gap: 10px !important; }
 .site-menu-button { margin-left: 0 !important; }
-.floating-cart-button {
-  position: fixed;
-  z-index: 5;
-  right: 184px;
-  bottom: 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 43px;
-  padding: 10px 15px;
-  border: 1px solid #F0E0E8;
-  border-radius: 50px;
-  background: #fff;
-  color: #9E1A50;
-  box-shadow: 0 4px 12px rgba(0,0,0,.13);
-  font: 500 13px 'Poppins', sans-serif;
-  cursor: pointer;
-  transition: transform .25s ease, box-shadow .25s ease;
-}
-.floating-cart-button .fa { padding: 0; margin: 0; font-size: 15px; }
-.floating-cart-button:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgba(0,0,0,.16); }
 .whatsapp-btn { z-index: 4; }
 .product-options { margin: 18px 0 8px; text-align: left; }
 .product-options label {
@@ -1610,12 +1588,10 @@ section p{font-size:14px;line-height:1.95;color:#000;margin:0 0 15px}
   .header-cart-button { min-width:40px; padding:7px 9px; gap:5px; }
   .header-cart-label { display:none; }
   .site-header-row { gap:8px !important; }
-  .floating-cart-button { right:155px; bottom:16px; min-height:42px; padding:9px 12px; gap:6px; font-size:12px; }
   .whatsapp-btn { right:16px !important; bottom:16px !important; }
   .cart-panel { padding:22px 18px; border-radius:26px; }
 }
 @media (max-width:360px) {
-  .floating-cart-button { right:145px; padding:9px 10px; }
   .whatsapp-btn { padding:10px 12px !important; }
 }
 
@@ -1667,9 +1643,6 @@ function closeNav() {
 <div style="margin-top:15px;margin-bottom:50px;"><p style="margin:27.5px;"><a href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="font-weight: 500;color:#111;background:#fff;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #fff; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a href="tel:+27780408999" style="font-weight: 500;color:#fff !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #fff; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Call Now&nbsp;&nbsp;&nbsp;</a></p></div>
 </div>
 <div class="announcement" style="display:none;"><p style="color:#fff!important;background:#094610;font-weight:400!important;font-size:14px!important;text-transform:none;font-family:'Poppins', sans-serif;letter-spacing:1.2px;margin: 0 !important;padding-top:5px;"><marquee>Nationwide delivery — door-to-door courier or via PAXI.</marquee></p></div>
-<button type="button" class="floating-cart-button" onclick="openCart()" aria-label="Open shopping cart">
-  <i class="fa fa-shopping-bag" aria-hidden="true"></i><span>Cart</span><span class="cart-count" id="floatingCartCount">0</span>
-</button>
 <a href="https://wa.me/message/SHWBSUOP5BPHE1" class="whatsapp-btn" target="_blank" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   <span style="font-family: 'Poppins', sans-serif;font-weight:500;font-size:14px!important;color:#fff!important;letter-spacing:0.5px;">Message Us</span>
@@ -1734,7 +1707,7 @@ function closeNav() {
 </table>
 
 <!-- Close Button -->
-<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Hide Prices&nbsp;&nbsp;&nbsp;</a></p></div>
+<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Close&nbsp;&nbsp;&nbsp;</a></p></div>
 </div>
 </div>
 
@@ -1783,7 +1756,7 @@ function closeNav() {
 </table>
 
 <!-- Close Button -->
-<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Hide Prices&nbsp;&nbsp;&nbsp;</a></p></div>
+<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Close&nbsp;&nbsp;&nbsp;</a></p></div>
 </div>
 </div>
 
@@ -1881,7 +1854,7 @@ function closeNav() {
 </table>
 
 <!-- Close Button -->
-<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Hide Prices&nbsp;&nbsp;&nbsp;</a></p></div>
+<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Close&nbsp;&nbsp;&nbsp;</a></p></div>
 </div>
 </div>
 
@@ -1945,7 +1918,7 @@ function closeNav() {
 </table>
 
 <!-- Close Button -->
-<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Hide Prices&nbsp;&nbsp;&nbsp;</a></p></div>
+<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Close&nbsp;&nbsp;&nbsp;</a></p></div>
 </div>
 </div>
 
@@ -2023,7 +1996,7 @@ function closeNav() {
 </table>
 
 <!-- Close Button -->
-<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Hide Prices&nbsp;&nbsp;&nbsp;</a></p></div>
+<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Close&nbsp;&nbsp;&nbsp;</a></p></div>
 </div>
 </div>
 
@@ -2073,7 +2046,7 @@ function closeNav() {
 </table>
 
 <!-- Close Button -->
-<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Hide Prices&nbsp;&nbsp;&nbsp;</a></p></div>
+<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Close&nbsp;&nbsp;&nbsp;</a></p></div>
 </div>
 </div>
 
@@ -2137,7 +2110,7 @@ function closeNav() {
 </table>
 
 <!-- Close Button -->
-<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Hide Prices&nbsp;&nbsp;&nbsp;</a></p></div>
+<div style="margin-top:15px;margin-bottom:30px;"><p style="margin:27.5px;"><a id="rd" href="mailto:info@bloemprint.co.za?&subject=Quote Request&body=Good day,%0D%0A%0D%0AI'd like to get a quote for%20" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">&nbsp;&nbsp;&nbsp;Get a Quote&nbsp;&nbsp;&nbsp;</a></p><p style="margin:27.5px;"><a class="closeTableBtn" style="color:#B85880 !important;line-height:2.1;text-decoration:none!important; border-radius: 50px; border: 1.5px solid #B85880; padding: 10px;  height: 0; font-size: 13px !important; text-align: center !important;">&nbsp;&nbsp;&nbsp;Close&nbsp;&nbsp;&nbsp;</a></p></div>
 </div>
 </div>
 
@@ -2356,7 +2329,7 @@ function closeNav() {
   }
   function updateCartCounts() {
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-    ['headerCartCount','floatingCartCount'].forEach(id => {
+    ['headerCartCount'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.textContent = count;
     });
@@ -2386,9 +2359,9 @@ function closeNav() {
         cells.slice(1).forEach((priceText, index) => {
           const price = moneyToNumber(priceText);
           if (!price) return;
-          const column = headers[index + 1] || '';
-          const parts = [section, itemName, column].filter(Boolean);
-          options.push({ name: title, detail: parts.join(' · '), price });
+          const variation = headers[index + 1] || 'Standard';
+          const product = [section, itemName].filter(Boolean).join(' — ');
+          options.push({ name: title, product, variation, detail: [product, variation].filter(Boolean).join(' · '), price });
         });
       });
     });
@@ -2409,37 +2382,52 @@ function closeNav() {
 
     const picker = document.createElement('div');
     picker.className = 'product-options';
+    const pickerId = Array.from(document.querySelectorAll('.tableModal')).indexOf(modal);
+    const products = [...new Set(options.map(option => option.product))];
     picker.innerHTML = `
       <div style="text-align:center;color:#111;font:500 13px 'Poppins',sans-serif;margin:8px 0 18px;">
-        Choose the product option that suits your order.
+        Choose the product and its specifications for your order.
       </div>
-      <label for="productOption-${Array.from(document.querySelectorAll('.tableModal')).indexOf(modal)}">Product / specification</label>
-      <select class="product-option-select" id="productOption-${Array.from(document.querySelectorAll('.tableModal')).indexOf(modal)}">
-        ${options.map((option,index) => `<option value="${index}">${safeText(option.detail)} — ${formatRand(option.price)}</option>`).join('')}
+      <label for="productChoice-${pickerId}">1. Choose product</label>
+      <select class="product-choice-select" id="productChoice-${pickerId}">
+        ${products.map((product,index) => `<option value="${index}">${safeText(product)}</option>`).join('')}
       </select>
-      <label>Quantity</label>
+      <label for="variationChoice-${pickerId}">2. Choose size / print option</label>
+      <select class="product-variation-select" id="variationChoice-${pickerId}"></select>
+      <label>3. Quantity</label>
       <input class="product-option-quantity" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Quantity">
       <div class="option-price">${options.length ? formatRand(options[0].price) : 'Price on request'}</div>
       <div class="cart-action-row">
         <button type="button" class="cart-action-button add-selected-item"><i class="fa fa-shopping-bag"></i> Add to Cart</button>
-        <button type="button" class="cart-action-button secondary close-options">Close</button>
       </div>
       <p class="cart-feedback" aria-live="polite"></p>
     `;
     if (image) image.insertAdjacentElement('afterend', picker);
     else content.insertBefore(picker, content.firstChild);
 
-    const select = picker.querySelector('.product-option-select');
+    const productSelect = picker.querySelector('.product-choice-select');
+    const variationSelect = picker.querySelector('.product-variation-select');
     const quantity = picker.querySelector('.product-option-quantity');
     const priceDisplay = picker.querySelector('.option-price');
     const feedback = picker.querySelector('.cart-feedback');
-    const updatePrice = () => {
-      const option = options[Number(select.value)];
-      priceDisplay.textContent = option ? formatRand(option.price) : 'Price on request';
+    let visibleOptions = [];
+    const refreshVariations = () => {
+      const selectedProduct = products[Number(productSelect.value)];
+      visibleOptions = options.filter(option => option.product === selectedProduct);
+      variationSelect.innerHTML = visibleOptions.map((option,index) =>
+        `<option value="${index}">${safeText(option.variation)} — ${formatRand(option.price)}</option>`
+      ).join('');
+      const selected = visibleOptions[Number(variationSelect.value)];
+      priceDisplay.textContent = selected ? formatRand(selected.price) : 'Price on request';
     };
-    select.addEventListener('change', updatePrice);
+    productSelect.addEventListener('change', refreshVariations);
+    variationSelect.addEventListener('change', () => {
+      const selected = visibleOptions[Number(variationSelect.value)];
+      priceDisplay.textContent = selected ? formatRand(selected.price) : 'Price on request';
+    });
+    refreshVariations();
     picker.querySelector('.add-selected-item').addEventListener('click', () => {
-      const option = options[Number(select.value)];
+      const option = visibleOptions[Number(variationSelect.value)];
       const qty = Math.max(1, Math.floor(Number(quantity.value) || 1));
       if (!option) { feedback.textContent = 'Please contact us for a quote on this item.'; return; }
       const existing = cart.find(item => item.name === option.name && item.detail === option.detail && item.price === option.price);
@@ -2448,7 +2436,6 @@ function closeNav() {
       saveCart();
       feedback.textContent = 'Added to your cart.';
     });
-    picker.querySelector('.close-options').addEventListener('click', () => closeProductModal(modal));
   }
 
   function openProductModal(modal) {
@@ -2500,9 +2487,9 @@ function closeNav() {
       </div>
       <div class="cart-items"></div>
       <div class="cart-total"><span>Total</span><strong class="cart-total-value">R0</strong></div>
-      <p class="cart-note">Your order will be sent to BloemPrint via WhatsApp for confirmation. Delivery and any additional requirements can be confirmed with our team.</p>
+      <p class="cart-note">Your order details will be prepared in an email addressed to BloemPrint. Please add your contact details before sending.</p>
       <div class="cart-action-row">
-        <button type="button" class="cart-action-button checkout-cart"><i class="fa fa-whatsapp"></i> Send Order</button>
+        <button type="button" class="cart-action-button checkout-cart"><i class="fa fa-envelope"></i> Email Order</button>
         <button type="button" class="cart-action-button secondary close-cart">Continue Shopping</button>
       </div>
     </div>`;
@@ -2557,8 +2544,9 @@ function closeNav() {
     if (!cart.length) return;
     const lines = cart.map(item => `${item.quantity} × ${item.name} — ${item.detail} (${formatRand(item.price)} each) = ${formatRand(item.price * item.quantity)}`);
     const total = cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
-    const message = `Good day BloemPrint, I'd like to place an order:\n\n${lines.join('\n')}\n\nEstimated total: ${formatRand(total)}\n\nPlease confirm availability, delivery and the next steps.`;
-    window.open('https://wa.me/27780408999?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    const body = `Good day BloemPrint,\n\nI would like to place the following order:\n\n${lines.join('\n')}\n\nEstimated total: ${formatRand(total)}\n\nMy name: \nContact number: \nDelivery / collection details: \n\nPlease confirm availability and the next steps.`;
+    const subject = 'BloemPrint Order Request';
+    window.location.href = `mailto:info@bloemprint.co.za?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
