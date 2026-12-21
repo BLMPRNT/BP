@@ -1573,6 +1573,11 @@ section p{font-size:14px;line-height:1.95;color:#000;margin:0 0 15px}
 .cart-line-name { color:#222; font:500 13px/1.6 'Poppins',sans-serif; }
 .cart-line-detail { margin-top:3px; color:#777; font:400 11px/1.6 'Poppins',sans-serif; }
 .cart-line-price { color:#9E1A50; font:600 13px 'Poppins',sans-serif; white-space:nowrap; }
+.cart-artwork-upload{display:flex;flex-direction:column;gap:5px;margin-top:10px;max-width:100%;}
+.cart-artwork-upload label{color:#094610;font:500 11px/1.5 'Poppins',sans-serif;}
+.cart-artwork-upload input{width:100%;max-width:100%;box-sizing:border-box;color:#555;font:400 11px 'Poppins',sans-serif;}
+.cart-artwork-upload small{color:#777;font:400 10px/1.5 'Poppins',sans-serif;}
+.cart-artwork-name{color:#094610;font:400 10px/1.5 'Poppins',sans-serif;overflow-wrap:anywhere;}
 .cart-line-controls { display:flex; align-items:center; gap:8px; margin-top:8px; }
 .cart-qty-button,.cart-remove {
   min-width:27px; height:27px; padding:0 7px; border:1px solid #EAD5DF;
@@ -2512,7 +2517,7 @@ function closeNav() {
       <form class="cart-checkout-form" id="bloemprintCheckoutForm">
         <div class="checkout-form-heading">
           <h3>DELIVERY DETAILS</h3>
-          <p>Please enter your details so we can get your order to you.</p>
+          <p>Please enter your details so we can get your order to you. You can attach artwork to each product above.</p>
         </div>
         <div class="checkout-fields-grid">
           <div class="checkout-field">
@@ -2550,6 +2555,12 @@ function closeNav() {
         <div>
           <div class="cart-line-name">${safeText(item.name)}</div>
           <div class="cart-line-detail">${safeText(item.detail)}${item.designFee ? ` · Design service (one-off: ${formatRand(item.designFee)})` : ''}</div>
+          <div class="cart-artwork-upload">
+            <label for="bp-artwork-${index}">Artwork for this product (optional)</label>
+            <input id="bp-artwork-${index}" class="bp-artwork-input" data-index="${index}" type="file" accept=".pdf,.png,.jpg,.jpeg,.svg,.ai,.eps,.psd" aria-label="Upload artwork for ${safeText(item.name)}">
+            <small>PDF, PNG, JPG, SVG, AI, EPS or PSD · Maximum 15 MB per file.</small>
+            ${item.artworkFile ? `<span class="cart-artwork-name">Selected: ${safeText(item.artworkFile.name)}</span>` : ''}
+          </div>
           <div class="cart-line-controls">
             <button class="cart-qty-button" data-action="decrease" data-index="${index}" aria-label="Decrease quantity">−</button>
             <span>${item.quantity}</span>
@@ -2578,6 +2589,24 @@ function closeNav() {
   overlay.querySelector('.cart-close').addEventListener('click', closeCart);
   overlay.querySelector('.close-cart').addEventListener('click', closeCart);
   overlay.addEventListener('click', event => { if (event.target === overlay) closeCart(); });
+  overlay.querySelector('.cart-items').addEventListener('change', event => {
+    const input = event.target.closest('.bp-artwork-input');
+    if (!input) return;
+    const index = Number(input.dataset.index);
+    const file = input.files && input.files[0];
+    if (!cart[index]) return;
+    if (file && file.size > 15 * 1024 * 1024) {
+      input.value = '';
+      cart[index].artworkFile = null;
+      checkoutStatus.textContent = 'That file is larger than 15 MB. Please choose a smaller file.';
+      checkoutStatus.style.color = '#9E1A50';
+      return;
+    }
+    cart[index].artworkFile = file || null;
+    renderCart();
+    checkoutStatus.textContent = file ? 'Artwork attached to ' + cart[index].name + '.' : '';
+    checkoutStatus.style.color = '#094610';
+  });
   overlay.querySelector('.cart-items').addEventListener('click', event => {
     const button = event.target.closest('button[data-action]');
     if (!button) return;
@@ -2629,10 +2658,14 @@ function closeNav() {
     checkoutStatus.textContent = 'Submitting your order securely. Please wait.';
 
     try {
+      const upload = new FormData();
+      upload.append('order', JSON.stringify(order));
+      cart.forEach((item, index) => {
+        if (item.artworkFile) upload.append('artwork_' + index, item.artworkFile, item.artworkFile.name);
+      });
       const response = await fetch(ORDER_API_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(order),
+        body: upload,
         mode: 'cors',
         credentials: 'omit'
       });
