@@ -2407,8 +2407,22 @@ function closeNav() {
       const print = tables[0], garments = tables[1];
       const printRows = print.rows.slice(1).map(r => ({ size:r[0], solid:priceFrom(r[1]), full:priceFrom(r[2]) }));
       const garmentRows = garments.rows.slice(1).map(r => ({ name:r[0].replace(/ \([^)]*\)/,''), sizes:(r[0].match(/\(([^)]*)\)/)||[])[1]?.split(',').map(x=>x.trim()) || ['Standard'], price:priceFrom(r[1]) }));
-      fields = [makeSelect('1. Choose garment','garment',garmentRows.map(x=>x.name),'bp-garment'), makeSelect('2. Choose garment size','garmentSize',garmentRows[0].sizes,'bp-gsize'), makeSelect('3. Choose print size','printSize',printRows.map(x=>x.size),'bp-psize'), makeSelect('4. Choose print colour','printColour',['Solid Colour Print','Full Colour Print'],'bp-pcolour'), makeSelect('5. Choose printing sides','printSides',['Front only','Back only','Front & Back'],'bp-psides')];
-      calculate = v => { const g=garmentRows.find(x=>x.name===v.garment)||garmentRows[0], p=printRows.find(x=>x.size===v.printSize)||printRows[0]; const printPrice=v.printColour==='Full Colour Print'?p.full:p.solid; const sidesMultiplier=v.printSides==='Front & Back'?2:1; return {price:g.price+(printPrice*sidesMultiplier),detail:`${g.name} · Size ${v.garmentSize} · ${p.size} · ${v.printColour} · ${v.printSides}`}; };
+      fields = [
+        makeSelect('1. Choose garment','garment',garmentRows.map(x=>x.name),'bp-garment'),
+        makeSelect('2. Choose garment size','garmentSize',garmentRows[0].sizes,'bp-gsize'),
+        makeSelect('3. Front printing size','frontPrintSize',['None',...printRows.map(x=>x.size)],'bp-front-psize'),
+        makeSelect('4. Back printing size','backPrintSize',['None',...printRows.map(x=>x.size)],'bp-back-psize'),
+        makeSelect('5. Choose print colour','printColour',['Solid Colour Print','Full Colour Print'],'bp-pcolour')
+      ];
+      calculate = v => {
+        const g=garmentRows.find(x=>x.name===v.garment)||garmentRows[0];
+        const getPrintPrice=size=>{const p=printRows.find(x=>x.size===size);return p?(v.printColour==='Full Colour Print'?p.full:p.solid):0;};
+        const frontPrice=getPrintPrice(v.frontPrintSize);
+        const backPrice=getPrintPrice(v.backPrintSize);
+        const sides=[v.frontPrintSize!=='None'?`Front ${v.frontPrintSize}`:'Front None',v.backPrintSize!=='None'?`Back ${v.backPrintSize}`:'Back None'];
+        const selected=[frontPrice,backPrice].filter(price=>price>0);
+        return {price:g.price+frontPrice+backPrice,detail:`${g.name} · Size ${v.garmentSize} · ${sides.join(' · ')} · ${selected.length?v.printColour:'No printing selected'}`};
+      };
     } else if (idx === 1) { // Caps
       const print=tables[0], caps=tables[1]; const printRow=print.rows[1];
       const capRows=caps.rows.slice(1).map(r=>({name:r[0].replace(/ \([^)]*\)/,''),price:priceFrom(r[1])}));
