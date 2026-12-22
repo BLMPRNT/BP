@@ -1580,6 +1580,10 @@ section p{font-size:14px;line-height:1.95;color:#000;margin:0 0 15px}
 .cart-artwork-upload input{width:100%;max-width:100%;box-sizing:border-box;color:#555;font:400 11px 'Poppins',sans-serif;}
 .cart-artwork-upload small{color:#777;font:400 10px/1.5 'Poppins',sans-serif;}
 .cart-artwork-name{color:#094610;font:400 10px/1.5 'Poppins',sans-serif;overflow-wrap:anywhere;}
+.cart-product-notes{display:flex;flex-direction:column;gap:5px;margin-top:10px;width:100%;}
+.cart-product-notes label{color:#094610;font:500 11px/1.5 'Poppins',sans-serif;}
+.cart-product-notes textarea{width:100%;max-width:100%;min-height:72px;box-sizing:border-box;border:1.5px solid #F0E0E8;border-radius:18px;padding:9px 12px;color:#222;font:400 12px/1.6 'Poppins',sans-serif;resize:vertical;}
+.cart-product-notes textarea:focus{border-color:#AB3968;outline:0;}
 .cart-line-controls { display:flex; align-items:center; gap:8px; margin-top:8px; }
 .cart-qty-button,.cart-remove {
   min-width:27px; height:27px; padding:0 7px; border:1px solid #EAD5DF;
@@ -2575,6 +2579,10 @@ function closeNav() {
             <small>We offer delivery only. Please provide your complete delivery address.</small>
             <small>Delivery: R60 in Bloemfontein or R120 elsewhere in South Africa. We will confirm the delivery charge with your order.</small>
           </div>
+          <div class="checkout-field checkout-field-full">
+            <label for="bp-delivery-notes">Delivery notes (optional)</label>
+            <textarea id="bp-delivery-notes" name="deliveryNotes" rows="2" maxlength="1000" placeholder="Gate or access instructions, preferred delivery details, or other notes..."></textarea>
+          </div>
         </div>
       </form>
       <div class="cart-action-row">
@@ -2597,6 +2605,10 @@ function closeNav() {
             <input id="bp-artwork-${index}" class="bp-artwork-input" data-index="${index}" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.svg,.ai,.eps,.psd" aria-label="Upload multiple artwork files for ${safeText(item.name)}">
             <small>PDF, PNG, JPG, SVG, AI, EPS or PSD · Maximum 15 MB per file, 45 MB total per order.</small>
             ${(item.artworkFiles || []).length ? `<span class="cart-artwork-name">Selected (${item.artworkFiles.length}): ${item.artworkFiles.map(file => safeText(file.name)).join(', ')}</span>` : ''}
+          </div>
+          <div class="cart-product-notes">
+            <label for="bp-product-notes-${index}">Notes for this product (optional)</label>
+            <textarea id="bp-product-notes-${index}" class="bp-product-notes-input" data-index="${index}" rows="2" maxlength="1000" placeholder="Add any specific instructions for this product...">${safeText(item.notes || '')}</textarea>
           </div>
           <div class="cart-line-controls">
             <button class="cart-qty-button" data-action="decrease" data-index="${index}" aria-label="Decrease quantity">−</button>
@@ -2626,6 +2638,14 @@ function closeNav() {
   overlay.querySelector('.cart-close').addEventListener('click', closeCart);
   overlay.querySelector('.close-cart').addEventListener('click', closeCart);
   overlay.addEventListener('click', event => { if (event.target === overlay) closeCart(); });
+  overlay.querySelector('.cart-items').addEventListener('input', event => {
+    const notesInput = event.target.closest('.bp-product-notes-input');
+    if (!notesInput) return;
+    const index = Number(notesInput.dataset.index);
+    if (!cart[index]) return;
+    cart[index].notes = notesInput.value.slice(0, 1000);
+    saveCart();
+  });
   overlay.querySelector('.cart-items').addEventListener('change', event => {
     const input = event.target.closest('.bp-artwork-input');
     if (!input) return;
@@ -2690,8 +2710,10 @@ function closeNav() {
         detail: String(item.detail || ''),
         quantity: Number(item.quantity),
         unitPrice: Number(item.price),
-        designFee: Number(item.designFee || 0)
+        designFee: Number(item.designFee || 0),
+        notes: String(item.notes || '').trim()
       })),
+      customerNotes: String(data.get('deliveryNotes') || '').trim(),
       currency: 'ZAR',
       source: 'BloemPrint website'
     };
