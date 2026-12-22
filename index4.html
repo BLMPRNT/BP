@@ -1624,16 +1624,16 @@ section p{font-size:14px;line-height:1.95;color:#000;margin:0 0 15px}
 .checkout-field-full{grid-column:auto!important}
 .cart-checkout-form .checkout-field label{margin:0 0 2px!important;color:#333!important;font:500 12px/1.4 'Poppins',sans-serif!important}
 .cart-checkout-form .checkout-field label span{color:#9E1A50!important}
-.cart-checkout-form input,.cart-checkout-form textarea{display:block!important;width:100%!important;min-height:44px!important;box-sizing:border-box!important;border-radius:50px!important;border:1.5px solid #F0E0E8!important;background:#fff!important;color:#222!important;padding:10px 15px!important;font:400 14px 'Poppins',sans-serif!important;letter-spacing:0!important;text-align:left!important;text-transform:none!important;outline:0!important;transition:border-color .2s ease!important}
+.cart-checkout-form input,.cart-checkout-form textarea,.cart-checkout-form select{display:block!important;width:100%!important;min-height:44px!important;box-sizing:border-box!important;border-radius:50px!important;border:1.5px solid #F0E0E8!important;background:#fff!important;color:#222!important;padding:10px 15px!important;font:400 14px 'Poppins',sans-serif!important;letter-spacing:0!important;text-align:left!important;text-transform:none!important;outline:0!important;transition:border-color .2s ease!important}
 .cart-checkout-form input::placeholder,.cart-checkout-form textarea::placeholder{color:#B85880!important;opacity:1!important}
-.cart-checkout-form input:focus,.cart-checkout-form textarea:focus{border:1.5px solid #AB3968!important;box-shadow:none!important;outline:0!important}
+.cart-checkout-form input:focus,.cart-checkout-form textarea:focus,.cart-checkout-form select:focus{border:1.5px solid #AB3968!important;box-shadow:none!important;outline:0!important}
 .cart-checkout-form textarea{min-height:105px!important;border-radius:25px!important;resize:vertical!important;line-height:1.6!important}
 /* Keep checkout delivery fields consistently aligned. */
 .cart-checkout-form{align-items:stretch!important}
 .cart-checkout-form .checkout-fields-grid{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 .cart-checkout-form .checkout-field{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important}
 .cart-checkout-form .checkout-field label{display:block!important;width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
-.cart-checkout-form .checkout-field input,.cart-checkout-form .checkout-field textarea{display:block!important;width:97%!important;max-width:97%!important;min-width:0!important;box-sizing:border-box!important;margin:0 auto!important;align-self:center!important}
+.cart-checkout-form .checkout-field input,.cart-checkout-form .checkout-field textarea,.cart-checkout-form .checkout-field select{display:block!important;width:97%!important;max-width:97%!important;min-width:0!important;box-sizing:border-box!important;margin:0 auto!important;align-self:center!important}
 .product-modal-actions{display:flex!important;align-items:stretch!important;justify-content:center!important;gap:8px!important;flex-wrap:nowrap!important;width:100%!important}
 .product-modal-actions .cart-action-button{margin:0!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;padding:10px 22px!important;white-space:nowrap!important}
 @media(max-width:380px){.product-modal-actions{gap:6px!important}.product-modal-actions .cart-action-button{font-size:12px!important;padding:9px 16px!important}}
@@ -2276,7 +2276,7 @@ function closeNav() {
       }(document, 'script', 'facebook-jssdk'));
     </script>
 <footer style="padding-top:0;text-align:left!important;">
-<div class="announcement" style="display:none;margin-top:25px!important;margin-bottom:5px!important;"><p style="color:#fff!important;background:#094610;font-weight:400!important;font-size:14px!important;text-transform:none;font-family:'Poppins', sans-serif;letter-spacing:1.2px;margin:0!important;padding-top:5px;"><marquee>R60 delivery fee for orders in Bloemfontein and R120 for all other areas in South Africa.</marquee></p></div>
+<div class="announcement" style="display:none;margin-top:25px!important;margin-bottom:5px!important;"><p style="color:#fff!important;background:#094610;font-weight:400!important;font-size:14px!important;text-transform:none;font-family:'Poppins', sans-serif;letter-spacing:1.2px;margin:0!important;padding-top:5px;"><marquee>R90 delivery fee for orders in Bloemfontein and R120 for all other areas in South Africa.</marquee></p></div>
 <div style="margin-top:0;margin-bottom:25px;text-align:center!important;"><a href="/" class="delayed-link"><img class="center" src="IMG_5853.jpeg" href="/" alt="BloemPrint" width="110px" height="auto"></a></div>
 <p style="text-align:center!important;">We're always ready to help you with any questions or concerns you may have, and we work hard to ensure that every project is completed on time and to your satisfaction.</p>
 <div style="text-align:center !important;margin: 25px 0;"><p style=""><a href="tel:+27780408999" style="margin: 0 !important;"><i class="fa fa-phone" style=""></i>078 040 8999</a></p><p style=""><a href="mailto:info@bloemprint.co.za" style="margin: 0 !important;"><i class="fa fa-envelope-o" style=""></i>info@bloemprint.co.za</a></p></div>
@@ -2435,18 +2435,16 @@ function closeNav() {
       fields = [
         makeSelect('1. Choose garment','garment',garmentRows.map(x=>x.name),'bp-garment'),
         makeSelect('2. Choose garment size','garmentSize',garmentRows[0].sizes,'bp-gsize'),
-        makeSelect('3. Front printing size','frontPrintSize',['None',...printRows.map(x=>x.size)],'bp-front-psize'),
-        makeSelect('4. Back printing size','backPrintSize',['None',...printRows.map(x=>x.size)],'bp-back-psize'),
-        makeSelect('5. Choose print colour','printColour',['Solid Colour Print','Full Colour Print'],'bp-pcolour')
+        `<div class="bp-print-side-group">${makeSelect('3. Front printing size','frontPrintSize',['None',...printRows.map(x=>x.size)],'bp-front-psize')}<div class="bp-print-type-group" data-for="frontPrintSize" hidden>${makeSelect('Front print type','frontPrintType',['Full-Color Print','Solid Print'],'bp-front-ptype')}</div></div>`,
+        `<div class="bp-print-side-group">${makeSelect('4. Back printing size','backPrintSize',['None',...printRows.map(x=>x.size)],'bp-back-psize')}<div class="bp-print-type-group" data-for="backPrintSize" hidden>${makeSelect('Back print type','backPrintType',['Full-Color Print','Solid Print'],'bp-back-ptype')}</div></div>`
       ];
       calculate = v => {
         const g=garmentRows.find(x=>x.name===v.garment)||garmentRows[0];
-        const getPrintPrice=size=>{const p=printRows.find(x=>x.size===size);return p?(v.printColour==='Full Colour Print'?p.full:p.solid):0;};
-        const frontPrice=getPrintPrice(v.frontPrintSize);
-        const backPrice=getPrintPrice(v.backPrintSize);
-        const sides=[v.frontPrintSize!=='None'?`Front ${v.frontPrintSize}`:'Front None',v.backPrintSize!=='None'?`Back ${v.backPrintSize}`:'Back None'];
-        const selected=[frontPrice,backPrice].filter(price=>price>0);
-        return {price:g.price+frontPrice+backPrice,detail:`${g.name} · Size ${v.garmentSize} · ${sides.join(' · ')} · ${selected.length?v.printColour:'No printing selected'}`};
+        const getPrintPrice=(size,type)=>{const p=printRows.find(x=>x.size===size);return p?(type==='Full-Color Print'?p.full:p.solid):0;};
+        const frontPrice=v.frontPrintSize!=='None'?getPrintPrice(v.frontPrintSize,v.frontPrintType):0;
+        const backPrice=v.backPrintSize!=='None'?getPrintPrice(v.backPrintSize,v.backPrintType):0;
+        const sides=[v.frontPrintSize!=='None'?`Front ${v.frontPrintSize} (${v.frontPrintType})`:'Front None',v.backPrintSize!=='None'?`Back ${v.backPrintSize} (${v.backPrintType})`:'Back None'];
+        return {price:g.price+frontPrice+backPrice,detail:`${g.name} · Size ${v.garmentSize} · ${sides.join(' · ')}`};
       };
     } else if (idx === 1) { // Caps
       const print=tables[0], caps=tables[1]; const printRow=print.rows[1];
@@ -2490,6 +2488,18 @@ function closeNav() {
     if(image)image.insertAdjacentElement('afterend',picker);else content.insertBefore(picker,content.firstChild);
     picker.querySelector('.product-modal-close').addEventListener('click',()=>closeProductModal(modal));
     const values=()=>{const v={};picker.querySelectorAll('select').forEach(el=>v[el.dataset.key]=el.value);const design=picker.querySelector('input[type="checkbox"][data-key="design"]');if(design)v.design=design.checked?'yes':'no';return v;};
+    const syncTshirtPrintTypes=()=>{
+      if(idx!==0)return;
+      ['frontPrintSize','backPrintSize'].forEach(key=>{
+        const sizeSelect=picker.querySelector(`select[data-key="${key}"]`);
+        const typeGroup=picker.querySelector(`.bp-print-type-group[data-for="${key}"]`);
+        if(!sizeSelect||!typeGroup)return;
+        const active=sizeSelect.value!=='None';
+        typeGroup.hidden=!active;
+        typeGroup.querySelector('select').disabled=!active;
+      });
+    };
+    syncTshirtPrintTypes();
     const priceDisplay=picker.querySelector('.option-price');const quantity=picker.querySelector('.product-option-quantity');const feedback=picker.querySelector('.cart-feedback');
     const update=()=>{
       const result=calculate(values());
@@ -2500,7 +2510,7 @@ function closeNav() {
       const grandTotal=productsTotal+designFee;
       priceDisplay.innerHTML=`<span style="display:block;font-size:12px;font-weight:400;line-height:1.8;">Product (${qty} ${qty===1?'item':'items'}): ${formatRand(productsTotal)}${designFee?`<br>Design service (one-off): ${formatRand(designFee)}`:''}</span><strong style="display:block;margin-top:3px;">Total: ${formatRand(grandTotal)}</strong>`;
     };
-    picker.querySelectorAll('select,input[type=checkbox]').forEach(el=>el.addEventListener('change',update));
+    picker.querySelectorAll('select,input[type=checkbox]').forEach(el=>el.addEventListener('change',()=>{syncTshirtPrintTypes();update();}));
     quantity.addEventListener('input',update);
     quantity.addEventListener('change',update);
     update();
@@ -2577,7 +2587,7 @@ function closeNav() {
             <label for="bp-order-address">Delivery address <span>*</span></label>
             <textarea id="bp-order-address" name="orderAddress" rows="3" autocomplete="street-address" placeholder="Street address, suburb, city and postal code" required></textarea>
             <small>We offer delivery only. Please provide your complete delivery address.</small>
-            <small>Delivery: R60 in Bloemfontein or R120 elsewhere in South Africa. We will confirm the delivery charge with your order.</small>
+            <small>Delivery is calculated automatically: R90 within Bloemfontein or R120 outside. Please include your suburb and street postal code. Bloemfontein delivery codes include 9300, 9301, 9302, 9306, 9310, 9312, 9323, 9324, 9330, 9332 and 9364.</small>
           </div>
           <div class="checkout-field checkout-field-full">
             <label for="bp-delivery-notes">Delivery notes (optional)</label>
@@ -2703,7 +2713,7 @@ function closeNav() {
         name: String(data.get('customerName') || '').trim(),
         email: String(data.get('customerEmail') || '').trim(),
         phone: String(data.get('customerPhone') || '').trim(),
-        address: String(data.get('orderAddress') || '').trim()
+        address: String(data.get('orderAddress') || '').trim(),
       },
       items: cart.map(item => ({
         name: String(item.name || ''),
