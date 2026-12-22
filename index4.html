@@ -2558,7 +2558,7 @@ function closeNav() {
       <form class="cart-checkout-form" id="bloemprintCheckoutForm">
         <div class="checkout-form-heading">
           <h3>DELIVERY DETAILS</h3>
-          <p>Please enter your details so we can get your order to you. You can attach artwork to each product above.</p>
+          <p>Please enter your details so we can prepare your quotation. You can attach artwork to each product above.</p>
         </div>
         <div class="checkout-fields-grid">
           <div class="checkout-field">
@@ -2586,7 +2586,7 @@ function closeNav() {
         </div>
       </form>
       <div class="cart-action-row">
-        <button type="button" class="cart-action-button checkout-cart"><i class="fa fa-envelope"></i> Email Order</button>
+        <button type="button" class="cart-action-button checkout-cart"><i class="fa fa-envelope"></i> Request a Quote</button>
         <button type="button" class="cart-action-button secondary close-cart">Continue Shopping</button>
       </div>
     </div>`;
@@ -2691,7 +2691,7 @@ function closeNav() {
   checkoutStatus.setAttribute('aria-live', 'polite');
   checkoutStatus.style.cssText = "margin:10px 0 0;text-align:center;font:400 13px 'Poppins',sans-serif;line-height:1.6;color:#094610;";
   checkoutActions.insertAdjacentElement('afterend', checkoutStatus);
-  checkoutButton.innerHTML = '<i class="fa fa-paper-plane"></i> Place Order';
+  checkoutButton.innerHTML = '<i class="fa fa-file-text-o"></i> Request a Quote';
 
   checkoutButton.addEventListener('click', async () => {
     if (!cart.length || checkoutButton.disabled) return;
@@ -2720,9 +2720,9 @@ function closeNav() {
 
     checkoutButton.disabled = true;
     checkoutButton.style.opacity = '.65';
-    checkoutButton.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Sending Order...';
+    checkoutButton.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Submitting Request...';
     checkoutStatus.style.color = '#094610';
-    checkoutStatus.textContent = 'Submitting your order securely. Please wait.';
+    checkoutStatus.textContent = 'Submitting your quotation request securely. Please wait.';
 
     try {
       const upload = new FormData();
@@ -2738,21 +2738,21 @@ function closeNav() {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) {
-        throw new Error(result.message || 'We could not submit your order. Please try again.');
+        throw new Error(result.message || 'We could not submit your quotation request. Please try again.');
       }
       cart = [];
       saveCart();
       form.reset();
       renderCart();
       checkoutStatus.style.color = '#094610';
-      checkoutStatus.textContent = `Thank you! Your order request ${result.orderNumber || ''} has been sent. A confirmation email is on its way.`;
+      checkoutStatus.textContent = `Thank you! Your quotation request ${result.orderNumber || ''} has been received. We will email your PDF quotation after reviewing it.`;
     } catch (error) {
       checkoutStatus.style.color = '#9E1A50';
       checkoutStatus.textContent = error.message || 'Something went wrong. Please try again.';
     } finally {
       checkoutButton.disabled = cart.length === 0;
       checkoutButton.style.opacity = cart.length ? '1' : '.5';
-      checkoutButton.innerHTML = '<i class="fa fa-paper-plane"></i> Place Order';
+      checkoutButton.innerHTML = '<i class="fa fa-file-text-o"></i> Request a Quote';
     }
   });
   document.addEventListener('keydown', event => {
