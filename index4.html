@@ -2030,13 +2030,13 @@ function closeNav() {
   </tr>
   <tr>
     <td>75 Pack</td>
-    <td>R129</td>
-    <td>R189</td>
+    <td>R119</td>
+    <td>R179</td>
   </tr>
   <tr>
     <td>150 Pack</td>
-    <td>R209</td>
-    <td>R309</td>
+    <td>R199</td>
+    <td>R299</td>
   </tr>
 </table>
 
@@ -2534,6 +2534,46 @@ function closeNav() {
       const grandTotal=productsTotal+designFee;
       priceDisplay.innerHTML=`<span style="display:block;font-size:12px;font-weight:400;line-height:1.8;">Product (${qty} ${qty===1?'item':'items'}): ${formatRand(productsTotal)}${designFee?`<br>Design service (one-off): ${formatRand(designFee)}`:''}</span><strong style="display:block;margin-top:3px;">Total: ${formatRand(grandTotal)}</strong>`;
     };
+
+    // Stickers: keep the quantity choices in sync with the selected shape.
+    // Round stickers offer 75/150 packs; rectangular stickers offer 50/100 packs.
+    const syncStickerQuantities = () => {
+      if (idx !== 4) return;
+
+      const shapeTables = tables.filter(t =>
+        t.rows[0] && t.rows[0][0] === 'Quantities'
+      );
+      const shapeSelect = picker.querySelector('select[data-key="shape"]');
+      const quantitySelect = picker.querySelector('select[data-key="quantity"]');
+
+      if (!shapeSelect || !quantitySelect) return;
+
+      const selectedTable = shapeTables.find(t => t.section === shapeSelect.value);
+      if (!selectedTable) return;
+
+      const availableQuantities = selectedTable.rows.slice(1).map(row => row[0]);
+      const previousQuantity = quantitySelect.value;
+
+      quantitySelect.innerHTML = availableQuantities.map(value =>
+        `<option value="${safeText(value)}">${safeText(value)}</option>`
+      ).join('');
+
+      quantitySelect.value = availableQuantities.includes(previousQuantity)
+        ? previousQuantity
+        : availableQuantities[0];
+
+      quantitySelect.disabled = availableQuantities.length === 0;
+    };
+
+    if (idx === 4) {
+      const shapeSelect = picker.querySelector('select[data-key="shape"]');
+      shapeSelect?.addEventListener('change', () => {
+        syncStickerQuantities();
+        update();
+      });
+      syncStickerQuantities();
+    }
+
     picker.querySelectorAll('select,input[type=checkbox]').forEach(el=>el.addEventListener('change',()=>{syncTshirtPrintTypes();update();}));
     quantity.addEventListener('input',update);
     quantity.addEventListener('change',update);
