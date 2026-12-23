@@ -2228,4 +2228,577 @@ function closeNav() {
         placeholder="Your email address"
         pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$"
         required
-        style="border-radius: 50px; border: 1.5px solid #F0E0E8;background:#fff!important; font-family:'Poppins', sans-serif; font-weight:normal!important; color:#222; text-transform:none!important; font-size:14px; letter-spacing:0px; text-align:left; padding:10px 15px; width:100%;
+        style="border-radius: 50px; border: 1.5px solid #F0E0E8;background:#fff!important; font-family:'Poppins', sans-serif; font-weight:normal!important; color:#222; text-transform:none!important; font-size:14px; letter-spacing:0px; text-align:left; padding:10px 15px; width:100%; box-sizing:border-box;">
+      <input
+        type="tel"
+        name="fi-sender-phone"
+        class="input-magenta"
+        placeholder="Your phone number (optional)"
+        style="border-radius: 50px; border: 1.5px solid #F0E0E8;background:#fff!important; font-family:'Poppins', sans-serif; font-weight:normal!important; color:#222; text-transform:none!important; font-size:14px; letter-spacing:0px; text-align:left; padding:10px 15px; width:100%; box-sizing:border-box;">
+      <textarea
+        name="fi-text-message"
+        class="input-magenta"
+        placeholder="Your message"
+        rows="5"
+        required
+        style="border-radius: 25px; border: 1.5px solid #F0E0E8;background:#fff!important; font-family:'Poppins', sans-serif; font-weight:normal!important; color:#222; text-transform:none!important; font-size:14px; letter-spacing:0px; text-align:left; padding:10px 15px; width:100%; resize:vertical; box-sizing:border-box;"></textarea>
+      <input type="file" name="fi-file-attachments[]" multiple />
+      <button type="submit" style="font-weight:500!important; border-radius: 50px; border: 1.5px solid #9E1A50; background: #9E1A50; padding: 10px 25px; font-size: 13px !important; color: #fff; font-family: 'Poppins', sans-serif; cursor: pointer; text-align: center; display: inline-block; width: auto; height: auto; letter-spacing: 1px; align-self:flex-start;">Send Message</button>
+      <p id="form-status" style="font-size:13px!important;"></p>
+      </form></section2>
+  <script>
+  const forminit = new Forminit();
+  const FORM_ID = "3owykcancbb";
+
+  document.getElementById("contact-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const { data, error } = await forminit.submit(FORM_ID, formData);
+
+    const status = document.getElementById("form-status");
+
+    if (error) {
+      status.textContent = error.message;
+      return;
+    }
+
+    status.textContent = "Message sent successfully!";
+    e.target.reset();
+  });
+</script>
+</div>
+  <!-- Messenger Chat Plugin Code -->
+    <div id="fb-root"></div>
+
+    <!-- Your Chat Plugin code -->
+    <div id="fb-customer-chat" class="fb-customerchat">
+    </div>
+<script>
+      var chatbox = document.getElementById('fb-customer-chat');
+      chatbox.setAttribute("page_id", "103167812818897");
+      chatbox.setAttribute("attribution", "biz_inbox");
+    </script>
+
+    <!-- Your SDK code -->
+    <script>
+      window.fbAsyncInit = function() {
+        FB.init({
+          xfbml            : true,
+          version          : 'v17.0'
+        });
+      };
+
+      (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = 'https://connect.facebook.net/en_GB/sdk/xfbml.customerchat.js';
+        fjs.parentNode.insertBefore(js, fjs);
+      }(document, 'script', 'facebook-jssdk'));
+    </script>
+<footer style="padding-top:0;text-align:left!important;">
+<div class="announcement" style="display:none;margin-top:25px!important;margin-bottom:5px!important;"><p style="color:#fff!important;background:#094610;font-weight:400!important;font-size:14px!important;text-transform:none;font-family:'Poppins', sans-serif;letter-spacing:1.2px;margin:0!important;padding-top:5px;"><marquee>R90 delivery fee for orders in Bloemfontein and R120 for all other areas in South Africa.</marquee></p></div>
+<div style="margin-top:0;margin-bottom:25px;text-align:center!important;"><a href="/" class="delayed-link"><img class="center" src="IMG_5853.jpeg" href="/" alt="BloemPrint" width="110px" height="auto"></a></div>
+<p style="text-align:center!important;">We're always ready to help you with any questions or concerns you may have, and we work hard to ensure that every project is completed on time and to your satisfaction.</p>
+<div style="text-align:center !important;margin: 25px 0;"><p style=""><a href="tel:+27780408999" style="margin: 0 !important;"><i class="fa fa-phone" style=""></i>078 040 8999</a></p><p style=""><a href="mailto:info@bloemprint.co.za" style="margin: 0 !important;"><i class="fa fa-envelope-o" style=""></i>info@bloemprint.co.za</a></p></div>
+<p style="text-align:center!important;">Mon - Fri: 08:00 - 17:00</p><p style="text-align:center!important;">Sat: 08:00 - 12:00</p><p style="text-align:center!important;">Sun & Public Holidays: Closed</p></div>
+<div style="padding: 0 16px !important;">
+  <div class="subscription-container" style="line-height: 1.4 !important;display:block;height:100%;background:#E5F0E3!important;padding: 2rem 0.5rem;text-align:center;border-radius: 37.5px; width:100%; box-sizing:border-box;">
+  <p2 style="text-align:center;color:#094610!important;display:block;">Become a Bloemer</p2>
+  <p style="text-align:center;color:#000!important;">Boost your growth with exclusive print resources, tips and expert advice - on the house!</p>
+  
+  <div style="width:100%; display:flex; justify-content:center; align-items:center; margin: 0 auto; padding:0;">
+    <form
+      action="https://felon.us12.list-manage.com/subscribe/post?u=dae815aeed61a31529326ba57&amp;id=1bebc93314&amp;f_id=0030e8e9f0"
+      method="post"
+      id="mc-embedded-subscribe-form"
+      name="mc-embedded-subscribe-form"
+      style="width:100% !important; max-width:400px !important; margin:0 auto !important; padding: 0.5rem 0; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; gap:0 !important; float:none !important;"
+      class="validate"
+      target="_blank"
+      novalidate>
+      
+      <div id="mc_embed_signup_scroll" style="width:100% !important; margin:0; padding:0; display:flex; flex-direction:column; align-items:center;">
+        <div class="mc-field-group" style="width:100% !important; margin:0; padding:0; display:flex; flex-direction:column; align-items:center;">
+          <input
+            type="email"
+            pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$"
+            class="form__email required email"
+            placeholder="Your email address"
+            style="background:#fff!important; font-family:'Poppins', sans-serif; font-weight:normal!important; color:#000!important; text-transform:none!important; font-size:14px; letter-spacing:0px; width:85% !important; max-width:350px !important; margin:0 auto !important; display:block !important; text-align:center !important;"
+            value=""
+            name="EMAIL"
+            id="mce-EMAIL"
+            required>
+          <div>
+            <span id="mce-EMAIL-HELPERTEXT" class="helper_text" style="color:#fff!important;font-family:'Poppins', sans-serif;font-size:11px!important;margin:5px!important;text-align:center!important;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="mce-responses" class="clear foot" style="color:#fff!important;font-family:'Poppins', sans-serif;font-size:11px!important;margin:0!important; padding:0!important;text-align:center!important; width:100%;">
+        <div class="response" id="mce-error-response" style="color:#000!important;font-size:11px!important;display:none;"></div>
+        <div class="response" id="mce-success-response" style="color:#000!important;font-size:11px!important;display:none;"></div>
+      </div>
+
+      <div style="position: absolute; left: -5000px;" aria-hidden="true">
+        <input type="text" name="b_dae815aeed61a31529326ba57_1bebc93314" tabindex="-1" value="">
+      </div>
+      
+      <input
+    type="submit"
+    value="Subscribe"
+    style="font-weight:500!important; border-radius:50px!important; border:1.5px solid #094610!important; background:#094610!important; padding:12px 30px!important; font-size:14px!important; color:#fff!important; font-family:'Poppins', sans-serif!important; cursor:pointer!important; text-align:center!important; display:block!important; margin:0 auto!important; width:auto!important; height:auto!important; min-height:44px!important; line-height:1.2!important; letter-spacing:1px!important;"
+    name="subscribe"
+    id="mc-embedded-subscribe"
+    class="button">
+    </form>
+  </div>
+</div></div>
+</div>
+<script type='text/javascript' src='//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js'></script><script type='text/javascript'>(function($) {window.fnames = new Array(); window.ftypes = new Array();fnames[0]='EMAIL';ftypes[0]='email';fnames[1]='FNAME';ftypes[1]='text';fnames[2]='LNAME';ftypes[2]='text';fnames[3]='ADDRESS';ftypes[3]='address';fnames[4]='PHONE';ftypes[4]='phone';fnames[5]='BIRTHDAY';ftypes[5]='birthday';}(jQuery));var $mcj = jQuery.noConflict(true);</script>	
+<div style="display:; padding: 20px 0; position: relative;">
+    <h2 style="text-align: center; margin: 0 0 1rem 0;font-weight: 500;font-size: 22px!important;letter-spacing: 1px!important;">Instagram Feed<span class="highlight"></span></h2>
+    <p style="text-align:center;color:#000!important;">Follow <a href="https://www.instagram.com/bloemprint">@bloemprint</a> for your daily dose of inspiration.</p>
+    <div class="widget-container" style="margin-top:25px!important;position: relative; z-index: 0; overflow: hidden;">
+        <iframe src="https://snapwidget.com/embed/1078533" class="snapwidget-widget" allowtransparency="true" frameborder="0" scrolling="no" title="Posts from Instagram"></iframe>
+        <a href="https://www.instagram.com/bloemprint" target="_blank" rel="noopener noreferrer" aria-label="Visit BloemPrint on Instagram" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;display:block;"></a>
+    </div>
+</div>
+<div style="border-radius: 0 50px 0 0;padding-top:20px;background: #094610 !important; display:block;height:100%;margin-top:0;">
+<p style="color:#80A088;">Navigation</p>
+<p style=""><a href="/" class="delayed-link" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">Home</a><br><a href="/#about" class="delayed-link" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">About</a><br><a href="/#services" class="delayed-link" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">Services</a><br><a href="/#contact" class="delayed-link" style="color:#fff!important;text-align:left!important;line-height:2.1;text-decoration:none!important;">Contact</a></p>
+<p style="color:#80A088;">Find us on:</p>
+<p><a href="https://www.instagram.com/bloemprint" style="color:#fff;"><i class="fa fa-instagram" style="font-size:23px;"></i></a><a href="https://www.facebook.com/profile.php?id=100093587892651" style="color:#fff;"><i class="fa fa-facebook" style="font-size:25px;"></i></a><a href="https://wa.me/message/SHWBSUOP5BPHE1" style="color:#fff;"><i class="fa fa-whatsapp" style="font-size:23px;"></i></a></p>
+<p style="line-height:2.1;color:#80A088;">Copyright © 2026 BloemPrint. All rights reserved.</p></div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const delay = 1000; // 1 second in milliseconds
+
+            document.querySelectorAll('.delayed-link').forEach(link => {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault(); // Prevent default link behavior
+
+                    // Optional: Add a class to indicate loading state
+                    this.classList.add('loading');
+
+                    setTimeout(() => {
+                        window.location.href = this.href; // Redirect after delay
+                    }, delay);
+                });
+            });
+        });
+</script>
+
+<script>
+(function () {
+  const CART_STORAGE_KEY = 'bloemprint_cart_v1';
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]'); }
+  catch (error) { cart = []; }
+
+  const moneyToNumber = value => Number(String(value).replace(/[^\d]/g, '')) || 0;
+  const formatRand = value => 'R' + Number(value).toLocaleString('en-ZA');
+  const safeText = value => String(value).replace(/[&<>"']/g, char => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[char]);
+
+  function saveCart() {
+    try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (error) {}
+    updateCartCounts();
+  }
+  function updateCartCounts() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    ['headerCartCount', 'floatingCartCount'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = count;
+    });
+    const floatingCart = document.getElementById('floatingCartButton');
+    if (floatingCart) floatingCart.style.display = count > 0 ? 'inline-flex' : 'none';
+  }
+  function getModalTitle(modal) {
+    const title = modal.querySelector('.tableContent p2');
+    return title ? title.textContent.replace('✓','').trim() : 'Printed Product';
+  }
+  function readTables(modal) {
+    return Array.from(modal.querySelectorAll('.tableContent table')).map(table => {
+      const rows = Array.from(table.querySelectorAll('tr')).map(row => Array.from(row.querySelectorAll('th,td')).map(cell => cell.textContent.trim()));
+      let section = '';
+      let prev = table.previousElementSibling;
+      while (prev && !section) {
+        if (prev.matches('p')) section = prev.textContent.replace(/^\*\s*/, '').trim();
+        prev = prev.previousElementSibling;
+      }
+      return { rows, section };
+    });
+  }
+  function priceFrom(text) { return moneyToNumber(text); }
+  function makeSelect(label, key, values, id) {
+    return `<label for="${id}">${safeText(label)}</label><select data-key="${key}" id="${id}">${values.map(v => `<option value="${safeText(v)}">${safeText(v)}</option>`).join('')}</select>`;
+  }
+  function installOptionPicker(modal) {
+    const content = modal.querySelector('.tableContent');
+    if (content.dataset.optionsReady === 'yes') return;
+    const title = getModalTitle(modal);
+    const image = content.querySelector('img');
+    const tables = readTables(modal);
+    const idx = Array.from(document.querySelectorAll('.tableModal')).indexOf(modal);
+    const byHeader = (table, header) => table.rows[0] && table.rows[0].findIndex(h => h.toLowerCase() === header.toLowerCase());
+    const rowOptions = (table, rowIndex, priceColIndex) => ({ label: table.rows[rowIndex][0], price: priceFrom(table.rows[rowIndex][priceColIndex]) });
+    let fields = [], calculate = () => ({ price: 0, detail: '' });
+    const designTable = tables.find(t => t.rows[0] && t.rows[0][0] === 'Optional Service');
+    const designPrice = designTable ? priceFrom(designTable.rows[1]?.[1] || '') : 0;
+    const designField = designPrice ? `<label class="option-check"><input type="checkbox" data-key="design"> Add design service (${formatRand(designPrice)})</label>` : '';
+
+    if (idx === 0) { // T-shirts: garment + garment size + print dimensions + print colour
+      const print = tables[0], garments = tables[1];
+      const printRows = print.rows.slice(1).map(r => ({ size:r[0], solid:priceFrom(r[1]), full:priceFrom(r[2]) }));
+      const garmentRows = garments.rows.slice(1).map(r => ({ name:r[0].replace(/ \([^)]*\)/,''), sizes:(r[0].match(/\(([^)]*)\)/)||[])[1]?.split(',').map(x=>x.trim()) || ['Standard'], price:priceFrom(r[1]) }));
+      fields = [
+        makeSelect('1. Choose garment','garment',garmentRows.map(x=>x.name),'bp-garment'),
+        makeSelect('2. Choose garment size','garmentSize',garmentRows[0].sizes,'bp-gsize'),
+        `<div class="bp-print-side-group">${makeSelect('3. Front printing size','frontPrintSize',['None',...printRows.map(x=>x.size)],'bp-front-psize')}<div class="bp-print-type-group" data-for="frontPrintSize" hidden>${makeSelect('Front print type','frontPrintType',['Full-Color Print','Solid Print'],'bp-front-ptype')}</div></div>`,
+        `<div class="bp-print-side-group">${makeSelect('4. Back printing size','backPrintSize',['None',...printRows.map(x=>x.size)],'bp-back-psize')}<div class="bp-print-type-group" data-for="backPrintSize" hidden>${makeSelect('Back print type','backPrintType',['Full-Color Print','Solid Print'],'bp-back-ptype')}</div></div>`
+      ];
+      calculate = v => {
+        const g=garmentRows.find(x=>x.name===v.garment)||garmentRows[0];
+        const getPrintPrice=(size,type)=>{const p=printRows.find(x=>x.size===size);return p?(type==='Full-Color Print'?p.full:p.solid):0;};
+        const frontPrice=v.frontPrintSize!=='None'?getPrintPrice(v.frontPrintSize,v.frontPrintType):0;
+        const backPrice=v.backPrintSize!=='None'?getPrintPrice(v.backPrintSize,v.backPrintType):0;
+        const sides=[v.frontPrintSize!=='None'?`Front ${v.frontPrintSize} (${v.frontPrintType})`:'Front None',v.backPrintSize!=='None'?`Back ${v.backPrintSize} (${v.backPrintType})`:'Back None'];
+        return {price:g.price+frontPrice+backPrice,detail:`${g.name} · Size ${v.garmentSize} · ${sides.join(' · ')}`};
+      };
+    } else if (idx === 1) { // Caps
+      const print=tables[0], caps=tables[1]; const printRow=print.rows[1];
+      const capRows=caps.rows.slice(1).map(r=>({name:r[0].replace(/ \([^)]*\)/,''),price:priceFrom(r[1])}));
+      fields=[makeSelect('1. Choose cap type','capType',capRows.map(x=>x.name),'bp-cap'),makeSelect('2. Choose cap size','capSize',['One-Size-Fits-All'],'bp-capsize'),makeSelect('3. Choose print size','printSize',[printRow[0]],'bp-capprint'),makeSelect('4. Choose print colour','printColour',['Solid Colour Print','Full Colour Print'],'bp-capcolour')];
+      calculate=v=>{const c=capRows.find(x=>x.name===v.capType)||capRows[0];const p=v.printColour==='Full Colour Print'?priceFrom(printRow[2]):priceFrom(printRow[1]);return {price:c.price+p,detail:`${c.name} · One-Size-Fits-All · ${v.printSize} · ${v.printColour}`};};
+    } else if (idx === 2 || idx === 3 || idx === 6) { // Flyers, posters, calendars
+      const t1=tables[0], t2=tables[1] && tables[1].rows[0][0]==='Optional Service' ? null : tables[1];
+      const sides=[t1.section,...(t2?[t2.section]:[])].filter(Boolean);
+      const allTables=t2?[t1,t2]:[t1];
+      const sizes=allTables[0].rows[0].slice(1);
+      const quantities=[...new Set(allTables.flatMap(t=>t.rows.slice(1).map(r=>r[0])))];
+      fields=[makeSelect('1. Choose print type','sides',sides,'bp-sides'),makeSelect('2. Choose size','size',sizes,'bp-size'),makeSelect('3. Choose quantity','quantity',quantities,'bp-qty'),designField];
+      calculate=v=>{const table=allTables.find(t=>t.section===v.sides)||allTables[0];const row=table.rows.slice(1).find(r=>r[0]===v.quantity);const col=table.rows[0].indexOf(v.size);return {price:priceFrom(row?.[col]||''),designFee:(v.design==='yes'?designPrice:0),detail:`${v.sides} · ${v.size} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
+    } else if (idx === 4) { // Stickers
+      const shapeTables=tables.filter(t=>t.rows[0] && t.rows[0][0]==='Quantities'); const shapes=shapeTables.map(t=>t.section);const sizes=shapeTables.map(t=>t.rows[0][0]);
+      fields=[makeSelect('1. Choose sticker shape / size','shape',shapes,'bp-shape'),makeSelect('2. Choose material','material',shapeTables[0].rows[0].slice(1),'bp-material'),makeSelect('3. Choose quantity','quantity',shapeTables[0].rows.slice(1).map(r=>r[0]),'bp-stqty'),designField];
+      calculate=v=>{const t=shapeTables.find(x=>x.section===v.shape)||shapeTables[0];const row=t.rows.slice(1).find(r=>r[0]===v.quantity);const col=t.rows[0].indexOf(v.material);return {price:priceFrom(row?.[col]||''),designFee:(v.design==='yes'?designPrice:0),detail:`${v.shape} · ${v.material} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
+    } else if (idx === 5) { // Business cards
+      const t=tables[0];const sizes=t.rows[0].slice(1);const qty=t.rows.slice(1).map(r=>r[0]);
+      fields=[makeSelect('1. Choose card format','format',['Standard business card (90 × 50 mm)'],'bp-bcformat'),makeSelect('2. Choose sides','sides',sizes,'bp-bcsides'),makeSelect('3. Choose quantity','quantity',qty,'bp-bcqty'),designField];
+      calculate=v=>{const row=t.rows.slice(1).find(r=>r[0]===v.quantity);const col=t.rows[0].indexOf(v.sides);return {price:priceFrom(row?.[col]||''),designFee:(v.design==='yes'?designPrice:0),detail:`${v.format} · ${v.sides} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
+    }
+    // Make the optional design service available consistently across every product.
+    if (designField && !fields.includes(designField)) fields.push(designField);
+    const baseCalculate = calculate;
+    calculate = v => {
+      const result = baseCalculate(v);
+      const designFee = (v.design === 'yes') ? designPrice : 0;
+      return {
+        ...result,
+        designFee,
+        detail: result.detail + (designFee && !result.detail.includes('Design service') ? ' · Design service' : '')
+      };
+    };
+    fields=fields.filter(Boolean);
+    content.dataset.optionsReady='yes';
+    content.querySelectorAll('table, p, div[style*="height:20px"], div[style*="margin-top:15px;margin-bottom:30px"]').forEach(el=>{el.hidden=true;});
+    const picker=document.createElement('div');picker.className='product-options';
+    picker.innerHTML=`<div style="text-align:center;color:#111;font:500 13px 'Poppins',sans-serif;margin:8px 0 18px;">Choose the product specifications for your order.</div>${fields.join('')}<label>Quantity</label><input class="product-option-quantity" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Order quantity"><div class="option-price">R0</div><div class="cart-action-row product-modal-actions"><button type="button" class="cart-action-button add-selected-item"><i class="fa fa-shopping-bag"></i> Add to Order</button><button type="button" class="cart-action-button secondary product-modal-close">Close</button></div><p class="cart-feedback" aria-live="polite"></p>`;
+    if(image)image.insertAdjacentElement('afterend',picker);else content.insertBefore(picker,content.firstChild);
+    picker.querySelector('.product-modal-close').addEventListener('click',()=>closeProductModal(modal));
+    const values=()=>{const v={};picker.querySelectorAll('select').forEach(el=>v[el.dataset.key]=el.value);const design=picker.querySelector('input[type="checkbox"][data-key="design"]');if(design)v.design=design.checked?'yes':'no';return v;};
+    const syncTshirtPrintTypes=()=>{
+      if(idx!==0)return;
+      ['frontPrintSize','backPrintSize'].forEach(key=>{
+        const sizeSelect=picker.querySelector(`select[data-key="${key}"]`);
+        const typeGroup=picker.querySelector(`.bp-print-type-group[data-for="${key}"]`);
+        if(!sizeSelect||!typeGroup)return;
+        const active=sizeSelect.value!=='None';
+        typeGroup.hidden=!active;
+        typeGroup.querySelector('select').disabled=!active;
+      });
+    };
+    syncTshirtPrintTypes();
+    const priceDisplay=picker.querySelector('.option-price');const quantity=picker.querySelector('.product-option-quantity');const feedback=picker.querySelector('.cart-feedback');
+    const update=()=>{
+      const result=calculate(values());
+      const qty=Math.max(1,Math.floor(Number(quantity.value)||1));
+      if(!result.price){priceDisplay.textContent='Price on request';return;}
+      const productsTotal=result.price*qty;
+      const designFee=result.designFee||0;
+      const grandTotal=productsTotal+designFee;
+      priceDisplay.innerHTML=`<span style="display:block;font-size:12px;font-weight:400;line-height:1.8;">Product (${qty} ${qty===1?'item':'items'}): ${formatRand(productsTotal)}${designFee?`<br>Design service (one-off): ${formatRand(designFee)}`:''}</span><strong style="display:block;margin-top:3px;">Total: ${formatRand(grandTotal)}</strong>`;
+    };
+    picker.querySelectorAll('select,input[type=checkbox]').forEach(el=>el.addEventListener('change',()=>{syncTshirtPrintTypes();update();}));
+    quantity.addEventListener('input',update);
+    quantity.addEventListener('change',update);
+    update();
+    picker.querySelector('.add-selected-item').addEventListener('click',()=>{const result=calculate(values());const qty=Math.max(1,Math.floor(Number(quantity.value)||1));if(!result.price){feedback.textContent='Please contact us for a quote on this item.';return;}const detail=result.detail;const designFee=result.designFee||0;const existing=cart.find(item=>item.name===title&&item.detail===detail&&item.price===result.price&&(item.designFee||0)===designFee);if(existing)existing.quantity+=qty;else cart.push({name:title,detail,price:result.price,designFee,quantity:qty});saveCart();feedback.textContent='Added to your cart.';});
+  }
+  function openProductModal(modal) {
+    installOptionPicker(modal);
+    modal.style.display = 'flex';
+    const content = modal.querySelector('.tableContent');
+    content.classList.remove('closing');
+    content.style.animation = 'none';
+    content.offsetHeight;
+    content.style.animation = '';
+  }
+  function closeProductModal(modal) {
+    if (!modal) return;
+    const content = modal.querySelector('.tableContent');
+    content.classList.add('closing');
+    setTimeout(() => {
+      modal.style.display = 'none';
+      content.classList.remove('closing');
+    }, 250);
+  }
+
+  document.querySelectorAll('.openTableBtn').forEach(button => {
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      const modal = button.closest('div').nextElementSibling;
+      if (modal && modal.classList.contains('tableModal')) openProductModal(modal);
+    });
+  });
+  document.querySelectorAll('.closeTableBtn').forEach(button => {
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      closeProductModal(button.closest('.tableModal'));
+    });
+  });
+  document.querySelectorAll('.tableModal').forEach(modal => {
+    modal.addEventListener('click', event => {
+      if (event.target === modal) closeProductModal(modal);
+    });
+  });
+
+  const overlay = document.createElement('div');
+  overlay.className = 'cart-overlay';
+  overlay.id = 'bloemprintCartOverlay';
+  overlay.innerHTML = `
+    <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-panel-header">
+        <h2 id="cartTitle">Your Cart</h2>
+        <button type="button" class="cart-close" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="cart-items"></div>
+      <div class="cart-total"><span>Total</span><strong class="cart-total-value">R0</strong></div>
+      <form class="cart-checkout-form" id="bloemprintCheckoutForm">
+        <div class="checkout-form-heading">
+          <h3>DELIVERY DETAILS</h3>
+          <p>Please enter your details so we can prepare your quotation. You can attach artwork to each product above.</p>
+        </div>
+        <div class="checkout-fields-grid">
+          <div class="checkout-field">
+            <label for="bp-customer-name">Full name <span>*</span></label>
+            <input id="bp-customer-name" name="customerName" type="text" autocomplete="name" placeholder="Your full name" required>
+          </div>
+          <div class="checkout-field">
+            <label for="bp-customer-email">Email address <span>*</span></label>
+            <input id="bp-customer-email" name="customerEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="checkout-field checkout-field-full">
+            <label for="bp-customer-phone">Contact number <span>*</span></label>
+            <input id="bp-customer-phone" name="customerPhone" type="tel" autocomplete="tel" placeholder="e.g. 082 123 4567" required>
+          </div>
+          <div class="checkout-field checkout-field-full">
+            <label for="bp-order-address">Delivery address <span>*</span></label>
+            <textarea id="bp-order-address" name="orderAddress" rows="3" autocomplete="street-address" placeholder="Street address, suburb, city and postal code" required></textarea>
+            <small>We offer delivery only. Please provide your complete delivery address.</small>
+            <small>Delivery is calculated automatically: R90 within Bloemfontein or R120 outside. Please include your suburb and street postal code. Bloemfontein delivery codes include 9300, 9301, 9302, 9306, 9310, 9312, 9323, 9324, 9330, 9332 and 9364.</small>
+          </div>
+          <div class="checkout-field checkout-field-full">
+            <label for="bp-delivery-notes">Delivery notes (optional)</label>
+            <textarea id="bp-delivery-notes" name="deliveryNotes" rows="2" maxlength="1000" placeholder="Gate or access instructions, preferred delivery details, or other notes..."></textarea>
+          </div>
+        </div>
+      </form>
+      <div class="cart-action-row">
+        <button type="button" class="cart-action-button checkout-cart"><i class="fa fa-envelope"></i> Request a Quote</button>
+        <button type="button" class="cart-action-button secondary close-cart">Continue Shopping</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+
+  function renderCart() {
+    const itemsHost = overlay.querySelector('.cart-items');
+    const total = cart.reduce((sum,item) => sum + item.price * item.quantity + (item.designFee || 0), 0);
+    itemsHost.innerHTML = cart.length ? cart.map((item,index) => `
+      <div class="cart-line">
+        <div>
+          <div class="cart-line-name">${safeText(item.name)}</div>
+          <div class="cart-line-detail">${safeText(item.detail)}${item.designFee ? ` · Design service (one-off: ${formatRand(item.designFee)})` : ''}</div>
+          <div class="cart-artwork-upload">
+            <label for="bp-artwork-${index}">Artwork for this product (optional)</label>
+            <input id="bp-artwork-${index}" class="bp-artwork-input" data-index="${index}" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.svg,.ai,.eps,.psd" aria-label="Upload multiple artwork files for ${safeText(item.name)}">
+            <small>PDF, PNG, JPG, SVG, AI, EPS or PSD · Maximum 15 MB per file, 45 MB total per order.</small>
+            ${(item.artworkFiles || []).length ? `<span class="cart-artwork-name">Selected (${item.artworkFiles.length}): ${item.artworkFiles.map(file => safeText(file.name)).join(', ')}</span>` : ''}
+          </div>
+          <div class="cart-product-notes">
+            <label for="bp-product-notes-${index}">Notes for this product (optional)</label>
+            <textarea id="bp-product-notes-${index}" class="bp-product-notes-input" data-index="${index}" rows="2" maxlength="1000" placeholder="Add any specific instructions for this product...">${safeText(item.notes || '')}</textarea>
+          </div>
+          <div class="cart-line-controls">
+            <button class="cart-qty-button" data-action="decrease" data-index="${index}" aria-label="Decrease quantity">−</button>
+            <span>${item.quantity}</span>
+            <button class="cart-qty-button" data-action="increase" data-index="${index}" aria-label="Increase quantity">+</button>
+            <button class="cart-remove" data-action="remove" data-index="${index}">Remove</button>
+          </div>
+        </div>
+        <div class="cart-line-price">${formatRand(item.price * item.quantity + (item.designFee || 0))}</div>
+      </div>`).join('') : '<div class="cart-empty">Your cart is empty.<br>Choose a product option to get started.</div>';
+    overlay.querySelector('.cart-total-value').textContent = formatRand(total);
+    overlay.querySelector('.checkout-cart').disabled = cart.length === 0;
+    overlay.querySelector('.checkout-cart').style.opacity = cart.length ? '1' : '.5';
+    updateCartCounts();
+  }
+
+  window.openCart = function () {
+    checkoutStatus.textContent = '';
+    renderCart();
+    overlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  };
+  function closeCart() {
+    overlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+  overlay.querySelector('.cart-close').addEventListener('click', closeCart);
+  overlay.querySelector('.close-cart').addEventListener('click', closeCart);
+  overlay.addEventListener('click', event => { if (event.target === overlay) closeCart(); });
+  overlay.querySelector('.cart-items').addEventListener('input', event => {
+    const notesInput = event.target.closest('.bp-product-notes-input');
+    if (!notesInput) return;
+    const index = Number(notesInput.dataset.index);
+    if (!cart[index]) return;
+    cart[index].notes = notesInput.value.slice(0, 1000);
+    saveCart();
+  });
+  overlay.querySelector('.cart-items').addEventListener('change', event => {
+    const input = event.target.closest('.bp-artwork-input');
+    if (!input) return;
+    const index = Number(input.dataset.index);
+    const files = Array.from(input.files || []);
+    if (!cart[index]) return;
+    const tooLarge = files.find(file => file.size > 15 * 1024 * 1024);
+    const totalExisting = cart.reduce((sum, item, i) => sum + (i === index ? 0 : (item.artworkFiles || []).reduce((n, file) => n + file.size, 0)), 0);
+    const selectedTotal = files.reduce((sum, file) => sum + file.size, 0);
+    if (tooLarge) {
+      input.value = '';
+      checkoutStatus.textContent = 'Each artwork file must be 15 MB or smaller. Please choose smaller files.';
+      checkoutStatus.style.color = '#9E1A50';
+      return;
+    }
+    if (totalExisting + selectedTotal > 45 * 1024 * 1024) {
+      input.value = '';
+      checkoutStatus.textContent = 'Artwork files must be 45 MB or smaller combined per order.';
+      checkoutStatus.style.color = '#9E1A50';
+      return;
+    }
+    cart[index].artworkFiles = files;
+    renderCart();
+    checkoutStatus.textContent = files.length ? files.length + ' artwork file(s) attached to ' + cart[index].name + '.' : '';
+    checkoutStatus.style.color = '#094610';
+  });
+  overlay.querySelector('.cart-items').addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    const index = Number(button.dataset.index);
+    if (!cart[index]) return;
+    if (button.dataset.action === 'increase') cart[index].quantity += 1;
+    if (button.dataset.action === 'decrease') cart[index].quantity = Math.max(1, cart[index].quantity - 1);
+    if (button.dataset.action === 'remove') cart.splice(index, 1);
+    saveCart(); renderCart();
+  });
+  const ORDER_API_URL = 'https://bloemprint-orders-api.red-dew-764c.workers.dev';
+  const checkoutButton = overlay.querySelector('.checkout-cart');
+  const checkoutActions = overlay.querySelector('.cart-action-row');
+  const checkoutStatus = document.createElement('p');
+  checkoutStatus.className = 'checkout-status';
+  checkoutStatus.setAttribute('role', 'status');
+  checkoutStatus.setAttribute('aria-live', 'polite');
+  checkoutStatus.style.cssText = "margin:10px 0 0;text-align:center;font:400 13px 'Poppins',sans-serif;line-height:1.6;color:#094610;";
+  checkoutActions.insertAdjacentElement('afterend', checkoutStatus);
+  checkoutButton.innerHTML = '<i class="fa fa-file-text-o"></i> Request a Quote';
+
+  checkoutButton.addEventListener('click', async () => {
+    if (!cart.length || checkoutButton.disabled) return;
+    const form = overlay.querySelector('#bloemprintCheckoutForm');
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const order = {
+      customer: {
+        name: String(data.get('customerName') || '').trim(),
+        email: String(data.get('customerEmail') || '').trim(),
+        phone: String(data.get('customerPhone') || '').trim(),
+        address: String(data.get('orderAddress') || '').trim(),
+      },
+      items: cart.map(item => ({
+        name: String(item.name || ''),
+        detail: String(item.detail || ''),
+        quantity: Number(item.quantity),
+        unitPrice: Number(item.price),
+        designFee: Number(item.designFee || 0),
+        notes: String(item.notes || '').trim()
+      })),
+      customerNotes: String(data.get('deliveryNotes') || '').trim(),
+      currency: 'ZAR',
+      source: 'BloemPrint website'
+    };
+
+    checkoutButton.disabled = true;
+    checkoutButton.style.opacity = '.65';
+    checkoutButton.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Submitting Request...';
+    checkoutStatus.style.color = '#094610';
+    checkoutStatus.textContent = 'Submitting your quotation request securely. Please wait.';
+
+    try {
+      const upload = new FormData();
+      upload.append('order', JSON.stringify(order));
+      cart.forEach((item, index) => {
+        (item.artworkFiles || []).forEach(file => upload.append('artwork_' + index, file, file.name));
+      });
+      const response = await fetch(ORDER_API_URL, {
+        method: 'POST',
+        body: upload,
+        mode: 'cors',
+        credentials: 'omit'
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'We could not submit your quotation request. Please try again.');
+      }
+      cart = [];
+      saveCart();
+      form.reset();
+      renderCart();
+      checkoutStatus.style.color = '#094610';
+      checkoutStatus.textContent = `Thank you! Your quotation request ${result.orderNumber || ''} has been received. We will email your PDF quotation after reviewing it.`;
+    } catch (error) {
+      checkoutStatus.style.color = '#9E1A50';
+      checkoutStatus.textContent = error.message || 'Something went wrong. Please try again.';
+    } finally {
+      checkoutButton.disabled = cart.length === 0;
+      checkoutButton.style.opacity = cart.length ? '1' : '.5';
+      checkoutButton.innerHTML = '<i class="fa fa-file-text-o"></i> Request a Quote';
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeCart();
+      document.querySelectorAll('.tableModal').forEach(modal => {
+        if (modal.style.display === 'flex') closeProductModal(modal);
+      });
+    }
+  });
+  updateCartCounts();
+})();
+</script>
+
+  </body></html>
