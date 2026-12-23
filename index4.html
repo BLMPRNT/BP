@@ -2452,6 +2452,7 @@ function closeNav() {
     const image = content.querySelector('img');
     const tables = readTables(modal);
     const idx = Array.from(document.querySelectorAll('.tableModal')).indexOf(modal);
+    const isStickers = /stickers/i.test(title);
     const byHeader = (table, header) => table.rows[0] && table.rows[0].findIndex(h => h.toLowerCase() === header.toLowerCase());
     const rowOptions = (table, rowIndex, priceColIndex) => ({ label: table.rows[rowIndex][0], price: priceFrom(table.rows[rowIndex][priceColIndex]) });
     let fields = [], calculate = () => ({ price: 0, detail: '' });
@@ -2490,7 +2491,7 @@ function closeNav() {
       const quantities=[...new Set(allTables.flatMap(t=>t.rows.slice(1).map(r=>r[0])))];
       fields=[makeSelect('1. Choose print type','sides',sides,'bp-sides'),makeSelect('2. Choose size','size',sizes,'bp-size'),makeSelect('3. Choose quantity','quantity',quantities,'bp-qty'),designField];
       calculate=v=>{const table=allTables.find(t=>t.section===v.sides)||allTables[0];const row=table.rows.slice(1).find(r=>r[0]===v.quantity);const col=table.rows[0].indexOf(v.size);return {price:priceFrom(row?.[col]||''),designFee:(v.design==='yes'?designPrice:0),detail:`${v.sides} · ${v.size} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
-    } else if (idx === 4) { // Stickers
+    } else if (isStickers) { // Stickers
       const shapeTables = tables.filter(t => t.rows[0] && String(t.rows[0][0]).trim().toLowerCase() === 'quantities' && t.rows.length > 1);
       const shapes = shapeTables.map(t => t.section).filter(Boolean);
       const materials = (shapeTables[0]?.rows[0] || []).slice(1);
@@ -2560,7 +2561,7 @@ function closeNav() {
       priceDisplay.innerHTML=`<span style="display:block;font-size:12px;font-weight:400;line-height:1.8;">Product (${qty} ${qty===1?'item':'items'}): ${formatRand(productsTotal)}${designFee?`<br>Design service (one-off): ${formatRand(designFee)}`:''}</span><strong style="display:block;margin-top:3px;">Total: ${formatRand(grandTotal)}</strong>`;
     };
     // Stickers: keep the quantity choices in sync with the selected shape.
-    if (idx === 4) {
+    if (isStickers) {
       const shapeSelect = picker.querySelector('select[data-key="shape"]');
       const stickerQuantity = picker.querySelector('select[data-key="quantity"]');
       const syncStickerQuantities = () => {
