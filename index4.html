@@ -2396,11 +2396,8 @@ function closeNav() {
 (function () {
   const CART_STORAGE_KEY = 'bloemprint_cart_v1';
   let cart = [];
-  try {
-    cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
-    // File objects cannot be restored from localStorage; keep cart details, reselect artwork after reload.
-    cart = Array.isArray(cart) ? cart.map(item => ({ ...item, artworkFiles: [] })) : [];
-  } catch (error) { cart = []; }
+  try { cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]'); }
+  catch (error) { cart = []; }
 
   const moneyToNumber = value => Number(String(value).replace(/[^\d]/g, '')) || 0;
   const formatRand = value => 'R' + Number(value).toLocaleString('en-ZA');
@@ -2409,11 +2406,7 @@ function closeNav() {
   })[char]);
 
   function saveCart() {
-    // Persist product details only. File/Blob objects must remain in memory for FormData uploads.
-    try {
-      const storedCart = cart.map(({ artworkFiles, ...item }) => item);
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(storedCart));
-    } catch (error) {}
+    try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (error) {}
     updateCartCounts();
   }
   function updateCartCounts() {
@@ -2545,7 +2538,7 @@ function closeNav() {
     quantity.addEventListener('input',update);
     quantity.addEventListener('change',update);
     update();
-    picker.querySelector('.add-selected-item').addEventListener('click',()=>{const result=calculate(values());const qty=Math.max(1,Math.floor(Number(quantity.value)||1));if(!result.price){feedback.textContent='Please contact us for a quote on this item.';return;}const detail=result.detail;const designFee=result.designFee||0;const existing=cart.find(item=>item.name===title&&item.detail===detail&&item.price===result.price&&(item.designFee||0)===designFee);if(existing)existing.quantity+=qty;else cart.push({name:title,detail,price:result.price,designFee,quantity:qty});saveCart();clearTimeout(feedback._hideTimer);feedback.textContent='Product successfully added to your cart';feedback._hideTimer=setTimeout(()=>{feedback.textContent='';},5000);});
+    picker.querySelector('.add-selected-item').addEventListener('click',()=>{const result=calculate(values());const qty=Math.max(1,Math.floor(Number(quantity.value)||1));if(!result.price){feedback.textContent='Please contact us for a quote on this item.';return;}const detail=result.detail;const designFee=result.designFee||0;const existing=cart.find(item=>item.name===title&&item.detail===detail&&item.price===result.price&&(item.designFee||0)===designFee);if(existing)existing.quantity+=qty;else cart.push({name:title,detail,price:result.price,designFee,quantity:qty});saveCart();feedback.textContent='Added to your cart.';});
   }
   function openProductModal(modal) {
     installOptionPicker(modal);
@@ -2769,11 +2762,7 @@ function closeNav() {
       const upload = new FormData();
       upload.append('order', JSON.stringify(order));
       cart.forEach((item, index) => {
-        (item.artworkFiles || []).forEach(file => {
-          if (file instanceof File || file instanceof Blob) {
-            upload.append('artwork_' + index, file, file.name || ('artwork-' + index));
-          }
-        });
+        (item.artworkFiles || []).forEach(file => upload.append('artwork_' + index, file, file.name));
       });
       const response = await fetch(ORDER_API_URL, {
         method: 'POST',
