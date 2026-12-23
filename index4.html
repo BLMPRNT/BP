@@ -2756,7 +2756,7 @@ function closeNav() {
     if (button.dataset.action === 'remove') cart.splice(index, 1);
     saveCart(); renderCart();
   });
-  const ORDER_API_URL = 'https://bloemprint-orders-api.red-dew-764c.workers.dev';
+  const ORDER_API_URL = 'https://orders.bloemprint.co.za';
   const checkoutButton = overlay.querySelector('.checkout-cart');
   const checkoutActions = overlay.querySelector('.cart-action-row');
   const checkoutStatus = document.createElement('p');
