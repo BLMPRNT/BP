@@ -2491,9 +2491,27 @@ function closeNav() {
       fields=[makeSelect('1. Choose print type','sides',sides,'bp-sides'),makeSelect('2. Choose size','size',sizes,'bp-size'),makeSelect('3. Choose quantity','quantity',quantities,'bp-qty'),designField];
       calculate=v=>{const table=allTables.find(t=>t.section===v.sides)||allTables[0];const row=table.rows.slice(1).find(r=>r[0]===v.quantity);const col=table.rows[0].indexOf(v.size);return {price:priceFrom(row?.[col]||''),designFee:(v.design==='yes'?designPrice:0),detail:`${v.sides} · ${v.size} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
     } else if (idx === 4) { // Stickers
-      const shapeTables=tables.filter(t=>t.rows[0] && t.rows[0][0]==='Quantities'); const shapes=shapeTables.map(t=>t.section);const sizes=shapeTables.map(t=>t.rows[0][0]);
-      fields=[makeSelect('1. Choose sticker shape / size','shape',shapes,'bp-shape'),makeSelect('2. Choose material','material',shapeTables[0].rows[0].slice(1),'bp-material'),makeSelect('3. Choose quantity','quantity',shapeTables[0].rows.slice(1).map(r=>r[0]),'bp-stqty'),designField];
-      calculate=v=>{const t=shapeTables.find(x=>x.section===v.shape)||shapeTables[0];const row=t.rows.slice(1).find(r=>r[0]===v.quantity);const col=t.rows[0].indexOf(v.material);return {price:priceFrom(row?.[col]||''),designFee:(v.design==='yes'?designPrice:0),detail:`${v.shape} · ${v.material} · ${v.quantity}`+(v.design==='yes'?' · Design service':'')};};
+      const shapeTables = tables.filter(t => t.rows[0] && String(t.rows[0][0]).trim().toLowerCase() === 'quantities' && t.rows.length > 1);
+      const shapes = shapeTables.map(t => t.section).filter(Boolean);
+      const materials = (shapeTables[0]?.rows[0] || []).slice(1);
+      fields = [
+        makeSelect('1. Choose sticker shape / size','shape',shapes,'bp-shape'),
+        makeSelect('2. Choose material','material',materials,'bp-material'),
+        makeSelect('3. Choose quantity','quantity',(shapeTables[0]?.rows || []).slice(1).map(r => r[0]),'bp-stqty'),
+        designField
+      ];
+      calculate = v => {
+        const normalize = value => String(value || '').replace(/^\*\s*/, '').trim().toLowerCase();
+        const selectedShape = shapeTables.find(t => normalize(t.section) === normalize(v.shape)) || shapeTables[0];
+        const selectedRow = selectedShape?.rows.slice(1).find(r => normalize(r[0]) === normalize(v.quantity));
+        const materialIndex = (selectedShape?.rows[0] || []).findIndex(h => normalize(h) === normalize(v.material));
+        const basePrice = materialIndex > 0 && selectedRow ? priceFrom(selectedRow[materialIndex]) : 0;
+        return {
+          price: basePrice,
+          designFee: v.design === 'yes' ? designPrice : 0,
+          detail: `${v.shape} · ${v.material} · ${v.quantity}` + (v.design === 'yes' ? ' · Design service' : '')
+        };
+      };
     } else if (idx === 5) { // Business cards
       const t=tables[0];const sizes=t.rows[0].slice(1);const qty=t.rows.slice(1).map(r=>r[0]);
       fields=[makeSelect('1. Choose card format','format',['Standard business card (90 × 50 mm)'],'bp-bcformat'),makeSelect('2. Choose sides','sides',sizes,'bp-bcsides'),makeSelect('3. Choose quantity','quantity',qty,'bp-bcqty'),designField];
@@ -2546,7 +2564,8 @@ function closeNav() {
       const shapeSelect = picker.querySelector('select[data-key="shape"]');
       const stickerQuantity = picker.querySelector('select[data-key="quantity"]');
       const syncStickerQuantities = () => {
-        const selectedTable = shapeTables.find(t => t.section === shapeSelect.value) || shapeTables[0];
+        const normalize = value => String(value || '').replace(/^\*\s*/, '').trim().toLowerCase();
+        const selectedTable = shapeTables.find(t => normalize(t.section) === normalize(shapeSelect?.value)) || shapeTables[0];
         if (!selectedTable || !stickerQuantity) return;
         const options = selectedTable.rows.slice(1).map(row => row[0]);
         const previous = stickerQuantity.value;
