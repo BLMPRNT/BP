@@ -2541,6 +2541,21 @@ function closeNav() {
       const grandTotal=productsTotal+designFee;
       priceDisplay.innerHTML=`<span style="display:block;font-size:12px;font-weight:400;line-height:1.8;">Product (${qty} ${qty===1?'item':'items'}): ${formatRand(productsTotal)}${designFee?`<br>Design service (one-off): ${formatRand(designFee)}`:''}</span><strong style="display:block;margin-top:3px;">Total: ${formatRand(grandTotal)}</strong>`;
     };
+    // Stickers: keep the quantity choices in sync with the selected shape.
+    if (idx === 4) {
+      const shapeSelect = picker.querySelector('select[data-key="shape"]');
+      const stickerQuantity = picker.querySelector('select[data-key="quantity"]');
+      const syncStickerQuantities = () => {
+        const selectedTable = shapeTables.find(t => t.section === shapeSelect.value) || shapeTables[0];
+        if (!selectedTable || !stickerQuantity) return;
+        const options = selectedTable.rows.slice(1).map(row => row[0]);
+        const previous = stickerQuantity.value;
+        stickerQuantity.innerHTML = options.map(value => `<option value="${safeText(value)}">${safeText(value)}</option>`).join('');
+        stickerQuantity.value = options.includes(previous) ? previous : (options[0] || '');
+      };
+      shapeSelect.addEventListener('change', () => { syncStickerQuantities(); update(); });
+      syncStickerQuantities();
+    }
     picker.querySelectorAll('select,input[type=checkbox]').forEach(el=>el.addEventListener('change',()=>{syncTshirtPrintTypes();update();}));
     quantity.addEventListener('input',update);
     quantity.addEventListener('change',update);
