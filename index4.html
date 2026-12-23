@@ -2483,7 +2483,7 @@ function closeNav() {
       const capRows=caps.rows.slice(1).map(r=>({name:r[0].replace(/ \([^)]*\)/,''),price:priceFrom(r[1])}));
       fields=[makeSelect('1. Choose cap type','capType',capRows.map(x=>x.name),'bp-cap'),makeSelect('2. Choose cap size','capSize',['One-Size-Fits-All'],'bp-capsize'),makeSelect('3. Choose print size','printSize',[printRow[0]],'bp-capprint'),makeSelect('4. Choose print colour','printColour',['Solid Colour Print','Full Colour Print'],'bp-capcolour')];
       calculate=v=>{const c=capRows.find(x=>x.name===v.capType)||capRows[0];const p=v.printColour==='Full Colour Print'?priceFrom(printRow[2]):priceFrom(printRow[1]);return {price:c.price+p,detail:`${c.name} · One-Size-Fits-All · ${v.printSize} · ${v.printColour}`};};
-    } else if (idx === 2 || idx === 3 || idx === 6) { // Flyers, posters, calendars
+    } else if ((idx === 2 || idx === 3 || idx === 6) && !isStickers) { // Flyers, posters, calendars (never override sticker pricing)
       const t1=tables[0], t2=tables[1] && tables[1].rows[0][0]==='Optional Service' ? null : tables[1];
       const sides=[t1.section,...(t2?[t2.section]:[])].filter(Boolean);
       const allTables=t2?[t1,t2]:[t1];
