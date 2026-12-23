@@ -2525,7 +2525,19 @@ function closeNav() {
         typeGroup.querySelector('select').disabled=!active;
       });
     };
+    const syncStickerQuantities=()=>{
+      if(idx!==4)return;
+      const shapeSelect=picker.querySelector('select[data-key="shape"]');
+      const quantitySelect=picker.querySelector('select[data-key="quantity"]');
+      if(!shapeSelect||!quantitySelect)return;
+      const selectedTable=shapeTables.find(table=>table.section===shapeSelect.value)||shapeTables[0];
+      const available=(selectedTable?.rows.slice(1)||[]).map(row=>row[0]);
+      const current=quantitySelect.value;
+      quantitySelect.innerHTML=available.map(value=>`<option value="${safeText(value)}">${safeText(value)}</option>`).join('');
+      quantitySelect.value=available.includes(current)?current:(available[0]||'');
+    };
     syncTshirtPrintTypes();
+    syncStickerQuantities();
     const priceDisplay=picker.querySelector('.option-price');const quantity=picker.querySelector('.product-option-quantity');const feedback=picker.querySelector('.cart-feedback');
     const update=()=>{
       const result=calculate(values());
@@ -2536,7 +2548,7 @@ function closeNav() {
       const grandTotal=productsTotal+designFee;
       priceDisplay.innerHTML=`<span style="display:block;font-size:12px;font-weight:400;line-height:1.8;">Product (${qty} ${qty===1?'item':'items'}): ${formatRand(productsTotal)}${designFee?`<br>Design service (one-off): ${formatRand(designFee)}`:''}</span><strong style="display:block;margin-top:3px;">Total: ${formatRand(grandTotal)}</strong>`;
     };
-    picker.querySelectorAll('select,input[type=checkbox]').forEach(el=>el.addEventListener('change',()=>{syncTshirtPrintTypes();update();}));
+    picker.querySelectorAll('select,input[type=checkbox]').forEach(el=>el.addEventListener('change',()=>{syncTshirtPrintTypes();syncStickerQuantities();update();}));
     quantity.addEventListener('input',update);
     quantity.addEventListener('change',update);
     update();
